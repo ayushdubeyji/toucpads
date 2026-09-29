@@ -18,7 +18,9 @@
         ],
         "label": "Copy (Ctrl+C)"
       },
-      "color": "#39ff14"
+      "color": "#39ff14",
+      "sensitivity": 55,
+      "threshold": 45
     },
     {
       "id": 1,
@@ -31,7 +33,9 @@
         ],
         "label": "Paste (Ctrl+V)"
       },
-      "color": "#39ff14"
+      "color": "#39ff14",
+      "sensitivity": 55,
+      "threshold": 45
     },
     {
       "id": 2,
@@ -45,8 +49,8 @@
         "label": "Cut (Ctrl+X)"
       },
       "color": "#39ff14",
-      "sensitivity": 60,
-      "threshold": 35
+      "sensitivity": 55,
+      "threshold": 45
     },
     {
       "id": 3,
@@ -59,7 +63,9 @@
         ],
         "label": "Undo (Ctrl+Z)"
       },
-      "color": "#39ff14"
+      "color": "#39ff14",
+      "sensitivity": 55,
+      "threshold": 45
     },
     {
       "id": 4,
@@ -72,7 +78,9 @@
         ],
         "label": "Show Desktop (Win+D)"
       },
-      "color": "#39ff14"
+      "color": "#39ff14",
+      "sensitivity": 55,
+      "threshold": 45
     },
     {
       "id": 5,
@@ -85,7 +93,9 @@
         ],
         "label": "Task View (Win+Tab)"
       },
-      "color": "#39ff14"
+      "color": "#39ff14",
+      "sensitivity": 55,
+      "threshold": 45
     },
     {
       "id": 6,
@@ -99,7 +109,9 @@
         ],
         "label": "Screenshot (Win+Shift+S)"
       },
-      "color": "#39ff14"
+      "color": "#39ff14",
+      "sensitivity": 55,
+      "threshold": 45
     },
     {
       "id": 7,
@@ -109,7 +121,9 @@
         "command": "volume_up",
         "label": "Volume Up"
       },
-      "color": "#39ff14"
+      "color": "#39ff14",
+      "sensitivity": 55,
+      "threshold": 45
     },
     {
       "id": 8,
@@ -119,7 +133,9 @@
         "command": "volume_down",
         "label": "Volume Down"
       },
-      "color": "#39ff14"
+      "color": "#39ff14",
+      "sensitivity": 55,
+      "threshold": 45
     },
     {
       "id": 9,
@@ -129,7 +145,9 @@
         "command": "play_pause",
         "label": "Play / Pause"
       },
-      "color": "#39ff14"
+      "color": "#39ff14",
+      "sensitivity": 55,
+      "threshold": 45
     },
     {
       "id": 10,
@@ -140,7 +158,9 @@
         "args": "",
         "label": "Launch Calculator"
       },
-      "color": "#39ff14"
+      "color": "#39ff14",
+      "sensitivity": 55,
+      "threshold": 45
     },
     {
       "id": 11,
@@ -151,7 +171,9 @@
         "args": "",
         "label": "Launch Notepad"
       },
-      "color": "#39ff14"
+      "color": "#39ff14",
+      "sensitivity": 55,
+      "threshold": 45
     }
   ],
   "profiles": {

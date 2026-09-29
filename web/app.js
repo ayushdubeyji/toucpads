@@ -97,7 +97,7 @@ for (let i = 0; i < 12; i++) {
             testPadAction(i);
             return;
         }
-        if (e.target.classList.contains('btn-sens-step') || e.target.classList.contains('card-sens-slider')) {
+        if (e.target.closest('.card-sens-container')) {
             e.stopPropagation();
             return;
         }
@@ -159,12 +159,25 @@ function onPadSensitivityChanged(padId, sens) {
     const thresh = Math.max(5, Math.min(95, 100 - sens));
 
     // Update local config cache
-    if (currentConfig.pads) {
-        let p = currentConfig.pads.find(x => x.id === padId);
-        if (p) {
-            p.sensitivity = sens;
-            p.threshold = thresh;
-        }
+    if (!currentConfig.pads) currentConfig.pads = [];
+    let p = currentConfig.pads.find(x => x.id === padId);
+    if (p) {
+        p.sensitivity = sens;
+        p.threshold = thresh;
+    } else {
+        currentConfig.pads.push({ id: padId, sensitivity: sens, threshold: thresh });
+    }
+
+    // Real-time WebSocket sync to backend
+    if (socket && wsConnected && socket.readyState === WebSocket.OPEN) {
+        try {
+            socket.send(JSON.stringify({
+                action: 'set_sensitivity',
+                pad_id: padId,
+                sensitivity: sens,
+                threshold: thresh
+            }));
+        } catch (_) {}
     }
 
     // Update in-card elements
@@ -590,6 +603,10 @@ function updatePadUI(padData) {
         const threshPct = Math.min(100, Math.max(0, (thresh / 120) * 100));
         pads[i].threshLine.style.bottom = `${threshPct}%`;
     }
+    if (selectedPadId === i) {
+        if (inspectorSensSlider) inspectorSensSlider.value = sens;
+        if (inspectorSensValue) inspectorSensValue.innerText = `${sens}% (Thresh: ${thresh})`;
+    }
 }
 
 // Render All Pads from Config
@@ -871,7 +888,7 @@ function updateTelemetry(proxArray, touchedArray) {
         const padThresh = (padCfg && padCfg.threshold !== undefined) ? padCfg.threshold : 
                           (padCfg && padCfg.sensitivity !== undefined ? (100 - padCfg.sensitivity) : 45);
 
-        const isTouched = (touchedArray && touchedArray[i] !== undefined) ? Boolean(touchedArray[i]) : (val >= padThresh);
+        const isTouched = (val !== undefined && val !== null && val >= padThresh) || Boolean(touchedArray && touchedArray[i]);
 
         // Scale bar height (0 to 120 prox)
         let heightPct = Math.min(100, Math.max(0, (val / 120) * 100));

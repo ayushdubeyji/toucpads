@@ -222,15 +222,13 @@ class ConfigManager:
         found = False
         for i, pad in enumerate(pads):
             if pad.get("id") == pad_id:
-                if "sensitivity" not in pad_data and "sensitivity" in pad:
-                    pad_data["sensitivity"] = pad["sensitivity"]
-                elif "sensitivity" not in pad_data:
-                    pad_data["sensitivity"] = 55
-
-                if "threshold" not in pad_data and "threshold" in pad:
-                    pad_data["threshold"] = pad["threshold"]
-                elif "threshold" not in pad_data:
-                    pad_data["threshold"] = max(5, min(95, 100 - pad_data["sensitivity"]))
+                if "sensitivity" not in pad_data:
+                    pad_data["sensitivity"] = pad.get("sensitivity", 55)
+                    if "threshold" not in pad_data:
+                        pad_data["threshold"] = pad.get("threshold", max(5, min(95, 100 - pad_data["sensitivity"])))
+                else:
+                    if "threshold" not in pad_data:
+                        pad_data["threshold"] = max(5, min(95, 100 - pad_data["sensitivity"]))
 
                 pad_data["id"] = pad_id
                 pads[i] = pad_data
@@ -273,7 +271,13 @@ class ConfigManager:
         """Switches pad assignments to a named profile."""
         profiles = self.config.get("profiles", PROFILES)
         if profile_name in profiles:
-            self.config["pads"] = copy.deepcopy(profiles[profile_name])
+            pads = copy.deepcopy(profiles[profile_name])
+            for p in pads:
+                if "sensitivity" not in p:
+                    p["sensitivity"] = 55
+                if "threshold" not in p:
+                    p["threshold"] = max(5, min(95, 100 - p["sensitivity"]))
+            self.config["pads"] = pads
             self.config["active_profile"] = profile_name
             self.save()
             return True, f"Loaded profile: {profile_name}"

@@ -291,7 +291,42 @@ class TestNexusSuite(unittest.TestCase):
         res = self.client.post("/api/pads/99/sensitivity", json={"sensitivity": 50})
         self.assertEqual(res.status_code, 400)
 
-        # 6. Verify HTML and CSS contain sensitivity components
+        # 6. Verify POST /api/pads/{pad_id} preserves custom sensitivity when omitted
+        res_update = self.client.post("/api/pads/2", json={
+            "name": "Customized Pad 2",
+            "action": {"type": "shortcut", "combo": ["ctrl", "t"], "label": "New Tab"}
+        })
+        self.assertEqual(res_update.status_code, 200)
+        updated_pad = res_update.json()["pad"]
+        self.assertEqual(updated_pad["sensitivity"], 60)
+        self.assertEqual(updated_pad["threshold"], 35)
+
+        # 7. Verify profile loading ensures all pads have sensitivity and threshold
+        res_profile = self.client.post("/api/profiles/load", json={"name": "Media Deck"})
+        self.assertEqual(res_profile.status_code, 200)
+        media_pads = res_profile.json()["pads"]
+        for p in media_pads:
+            self.assertIn("sensitivity", p)
+            self.assertIn("threshold", p)
+
+        # 8. Test real-time WebSocket set_sensitivity command
+        with self.client.websocket_connect("/ws") as ws:
+            init_msg = ws.receive_json()
+            self.assertEqual(init_msg.get("type"), "init")
+
+            ws.send_json({
+                "action": "set_sensitivity",
+                "pad_id": 3,
+                "sensitivity": 75,
+                "threshold": 25
+            })
+            msg = ws.receive_json()
+            self.assertEqual(msg.get("type"), "pad_sensitivity_updated")
+            self.assertEqual(msg.get("pad_id"), 3)
+            self.assertEqual(msg.get("sensitivity"), 75)
+            self.assertEqual(msg.get("threshold"), 25)
+
+        # 9. Verify HTML and CSS contain sensitivity components
         res_html = self.client.get("/")
         self.assertIn("inspectorSensSlider", res_html.text)
         self.assertIn("TRIGGER SENSITIVITY", res_html.text)

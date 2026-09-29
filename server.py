@@ -10,7 +10,7 @@ import logging
 import os
 import sys
 import webbrowser
-from typing import List
+from typing import List, Optional
 
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -85,12 +85,12 @@ serial_worker = SerialWorker(
 
 # Pydantic models
 class PadUpdateModel(BaseModel):
-    id: int
+    id: Optional[int] = None
     name: str = ""
     action: dict
     color: str = "#39ff14"
-    sensitivity: int = 55
-    threshold: int = 45
+    sensitivity: Optional[int] = None
+    threshold: Optional[int] = None
 
 
 class PadSensitivityModel(BaseModel):
@@ -151,12 +151,13 @@ async def update_pad(pad_id: int, pad_data: PadUpdateModel):
     if pad_id < 0 or pad_id > 11:
         raise HTTPException(status_code=400, detail="Pad ID must be between 0 and 11")
     
-    pad_dict = pad_data.model_dump()
+    pad_dict = {k: v for k, v in pad_data.model_dump().items() if v is not None}
     pad_dict["id"] = pad_id
     success = config_mgr.update_pad(pad_id, pad_dict)
     if success:
-        await broadcast_ws({"type": "pad_updated", "pad": pad_dict})
-        return {"success": True, "pad": pad_dict}
+        saved_pad = config_mgr.get_pad(pad_id)
+        await broadcast_ws({"type": "pad_updated", "pad": saved_pad})
+        return {"success": True, "pad": saved_pad}
     raise HTTPException(status_code=500, detail="Failed to update pad")
 
 
