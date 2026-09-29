@@ -5,70 +5,112 @@
   "touch_threshold": 45,
   "debounce_ms": 250,
   "run_on_startup": false,
-  "active_profile": "Productivity",
+  "active_profile": "Media Deck",
   "pads": [
     {
       "id": 0,
-      "name": "Copy",
+      "name": "Mute",
       "action": {
-        "type": "shortcut",
-        "combo": [
-          "ctrl",
-          "c"
-        ],
-        "label": "Copy (Ctrl+C)"
+        "type": "media",
+        "command": "volume_mute",
+        "label": "Mute / Unmute"
       },
-      "color": "#39ff14",
       "sensitivity": 55,
       "threshold": 45
     },
     {
       "id": 1,
-      "name": "Paste",
+      "name": "Vol -",
       "action": {
-        "type": "shortcut",
-        "combo": [
-          "ctrl",
-          "v"
-        ],
-        "label": "Paste (Ctrl+V)"
+        "type": "media",
+        "command": "volume_down",
+        "label": "Volume Down"
       },
-      "color": "#39ff14",
       "sensitivity": 55,
       "threshold": 45
     },
     {
       "id": 2,
-      "name": "Cut",
+      "name": "Vol +",
       "action": {
-        "type": "shortcut",
-        "combo": [
-          "ctrl",
-          "x"
-        ],
-        "label": "Cut (Ctrl+X)"
+        "type": "media",
+        "command": "volume_up",
+        "label": "Volume Up"
       },
-      "color": "#39ff14",
       "sensitivity": 55,
       "threshold": 45
     },
     {
       "id": 3,
-      "name": "Undo",
+      "name": "Prev",
       "action": {
-        "type": "shortcut",
-        "combo": [
-          "ctrl",
-          "z"
-        ],
-        "label": "Undo (Ctrl+Z)"
+        "type": "media",
+        "command": "prev_track",
+        "label": "Previous Track"
       },
-      "color": "#39ff14",
+      "sensitivity": 75,
+      "threshold": 25
+    },
+    {
+      "id": 4,
+      "name": "Play/Pause",
+      "action": {
+        "type": "media",
+        "command": "play_pause",
+        "label": "Play / Pause"
+      },
       "sensitivity": 55,
       "threshold": 45
     },
     {
-      "id": 4,
+      "id": 5,
+      "name": "Next",
+      "action": {
+        "type": "media",
+        "command": "next_track",
+        "label": "Next Track"
+      },
+      "sensitivity": 55,
+      "threshold": 45
+    },
+    {
+      "id": 6,
+      "name": "Browser",
+      "action": {
+        "type": "open_url",
+        "url": "https://youtube.com",
+        "label": "Open YouTube"
+      },
+      "sensitivity": 55,
+      "threshold": 45
+    },
+    {
+      "id": 7,
+      "name": "Spotify",
+      "action": {
+        "type": "app",
+        "path": "spotify.exe",
+        "label": "Spotify"
+      },
+      "sensitivity": 55,
+      "threshold": 45
+    },
+    {
+      "id": 8,
+      "name": "Lock PC",
+      "action": {
+        "type": "shortcut",
+        "combo": [
+          "win",
+          "l"
+        ],
+        "label": "Lock Workstation"
+      },
+      "sensitivity": 55,
+      "threshold": 45
+    },
+    {
+      "id": 9,
       "name": "Desktop",
       "action": {
         "type": "shortcut",
@@ -76,102 +118,31 @@
           "win",
           "d"
         ],
-        "label": "Show Desktop (Win+D)"
+        "label": "Show Desktop"
       },
-      "color": "#39ff14",
-      "sensitivity": 55,
-      "threshold": 45
-    },
-    {
-      "id": 5,
-      "name": "Task View",
-      "action": {
-        "type": "shortcut",
-        "combo": [
-          "win",
-          "tab"
-        ],
-        "label": "Task View (Win+Tab)"
-      },
-      "color": "#39ff14",
-      "sensitivity": 55,
-      "threshold": 45
-    },
-    {
-      "id": 6,
-      "name": "Snip Tool",
-      "action": {
-        "type": "shortcut",
-        "combo": [
-          "win",
-          "shift",
-          "s"
-        ],
-        "label": "Screenshot (Win+Shift+S)"
-      },
-      "color": "#39ff14",
-      "sensitivity": 55,
-      "threshold": 45
-    },
-    {
-      "id": 7,
-      "name": "Vol +",
-      "action": {
-        "type": "media",
-        "command": "volume_up",
-        "label": "Volume Up"
-      },
-      "color": "#39ff14",
-      "sensitivity": 55,
-      "threshold": 45
-    },
-    {
-      "id": 8,
-      "name": "Vol -",
-      "action": {
-        "type": "media",
-        "command": "volume_down",
-        "label": "Volume Down"
-      },
-      "color": "#39ff14",
-      "sensitivity": 55,
-      "threshold": 45
-    },
-    {
-      "id": 9,
-      "name": "Play / Pause",
-      "action": {
-        "type": "media",
-        "command": "play_pause",
-        "label": "Play / Pause"
-      },
-      "color": "#39ff14",
       "sensitivity": 55,
       "threshold": 45
     },
     {
       "id": 10,
-      "name": "Calculator",
+      "name": "Terminal",
       "action": {
         "type": "app",
-        "path": "calc.exe",
-        "args": "",
-        "label": "Launch Calculator"
+        "path": "wt.exe",
+        "label": "Windows Terminal"
       },
-      "color": "#39ff14",
       "sensitivity": 55,
       "threshold": 45
     },
     {
       "id": 11,
-      "name": "Notepad",
+      "name": "Sleep Timer",
       "action": {
-        "type": "app",
-        "path": "notepad.exe",
-        "args": "",
-        "label": "Launch Notepad"
+        "type": "script",
+        "command": "shutdown /s /t 3600",
+        "script_type": "cmd",
+        "label": "1hr Sleep Timer"
       },
-      "color": "#39ff14",
       "sensitivity": 55,
       "threshold": 45
     }
