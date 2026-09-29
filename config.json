@@ -1,0 +1,554 @@
+{
+  "version": "1.0",
+  "com_port": "AUTO",
+  "baud_rate": 115200,
+  "touch_threshold": 45,
+  "debounce_ms": 250,
+  "run_on_startup": false,
+  "active_profile": "Productivity",
+  "pads": [
+    {
+      "id": 0,
+      "name": "Copy",
+      "action": {
+        "type": "shortcut",
+        "combo": [
+          "ctrl",
+          "c"
+        ],
+        "label": "Copy (Ctrl+C)"
+      },
+      "color": "#39ff14"
+    },
+    {
+      "id": 1,
+      "name": "Paste",
+      "action": {
+        "type": "shortcut",
+        "combo": [
+          "ctrl",
+          "v"
+        ],
+        "label": "Paste (Ctrl+V)"
+      },
+      "color": "#39ff14"
+    },
+    {
+      "id": 2,
+      "name": "Cut",
+      "action": {
+        "type": "shortcut",
+        "combo": [
+          "ctrl",
+          "x"
+        ],
+        "label": "Cut (Ctrl+X)"
+      },
+      "color": "#39ff14",
+      "sensitivity": 60,
+      "threshold": 35
+    },
+    {
+      "id": 3,
+      "name": "Undo",
+      "action": {
+        "type": "shortcut",
+        "combo": [
+          "ctrl",
+          "z"
+        ],
+        "label": "Undo (Ctrl+Z)"
+      },
+      "color": "#39ff14"
+    },
+    {
+      "id": 4,
+      "name": "Desktop",
+      "action": {
+        "type": "shortcut",
+        "combo": [
+          "win",
+          "d"
+        ],
+        "label": "Show Desktop (Win+D)"
+      },
+      "color": "#39ff14"
+    },
+    {
+      "id": 5,
+      "name": "Task View",
+      "action": {
+        "type": "shortcut",
+        "combo": [
+          "win",
+          "tab"
+        ],
+        "label": "Task View (Win+Tab)"
+      },
+      "color": "#39ff14"
+    },
+    {
+      "id": 6,
+      "name": "Snip Tool",
+      "action": {
+        "type": "shortcut",
+        "combo": [
+          "win",
+          "shift",
+          "s"
+        ],
+        "label": "Screenshot (Win+Shift+S)"
+      },
+      "color": "#39ff14"
+    },
+    {
+      "id": 7,
+      "name": "Vol +",
+      "action": {
+        "type": "media",
+        "command": "volume_up",
+        "label": "Volume Up"
+      },
+      "color": "#39ff14"
+    },
+    {
+      "id": 8,
+      "name": "Vol -",
+      "action": {
+        "type": "media",
+        "command": "volume_down",
+        "label": "Volume Down"
+      },
+      "color": "#39ff14"
+    },
+    {
+      "id": 9,
+      "name": "Play / Pause",
+      "action": {
+        "type": "media",
+        "command": "play_pause",
+        "label": "Play / Pause"
+      },
+      "color": "#39ff14"
+    },
+    {
+      "id": 10,
+      "name": "Calculator",
+      "action": {
+        "type": "app",
+        "path": "calc.exe",
+        "args": "",
+        "label": "Launch Calculator"
+      },
+      "color": "#39ff14"
+    },
+    {
+      "id": 11,
+      "name": "Notepad",
+      "action": {
+        "type": "app",
+        "path": "notepad.exe",
+        "args": "",
+        "label": "Launch Notepad"
+      },
+      "color": "#39ff14"
+    }
+  ],
+  "profiles": {
+    "Productivity": [
+      {
+        "id": 0,
+        "name": "Copy",
+        "action": {
+          "type": "shortcut",
+          "combo": [
+            "ctrl",
+            "c"
+          ],
+          "label": "Copy (Ctrl+C)"
+        },
+        "color": "#39ff14"
+      },
+      {
+        "id": 1,
+        "name": "Paste",
+        "action": {
+          "type": "shortcut",
+          "combo": [
+            "ctrl",
+            "v"
+          ],
+          "label": "Paste (Ctrl+V)"
+        },
+        "color": "#39ff14"
+      },
+      {
+        "id": 2,
+        "name": "Cut",
+        "action": {
+          "type": "shortcut",
+          "combo": [
+            "ctrl",
+            "x"
+          ],
+          "label": "Cut (Ctrl+X)"
+        },
+        "color": "#39ff14"
+      },
+      {
+        "id": 3,
+        "name": "Undo",
+        "action": {
+          "type": "shortcut",
+          "combo": [
+            "ctrl",
+            "z"
+          ],
+          "label": "Undo (Ctrl+Z)"
+        },
+        "color": "#39ff14"
+      },
+      {
+        "id": 4,
+        "name": "Desktop",
+        "action": {
+          "type": "shortcut",
+          "combo": [
+            "win",
+            "d"
+          ],
+          "label": "Show Desktop (Win+D)"
+        },
+        "color": "#39ff14"
+      },
+      {
+        "id": 5,
+        "name": "Task View",
+        "action": {
+          "type": "shortcut",
+          "combo": [
+            "win",
+            "tab"
+          ],
+          "label": "Task View (Win+Tab)"
+        },
+        "color": "#39ff14"
+      },
+      {
+        "id": 6,
+        "name": "Snip Tool",
+        "action": {
+          "type": "shortcut",
+          "combo": [
+            "win",
+            "shift",
+            "s"
+          ],
+          "label": "Screenshot (Win+Shift+S)"
+        },
+        "color": "#39ff14"
+      },
+      {
+        "id": 7,
+        "name": "Vol +",
+        "action": {
+          "type": "media",
+          "command": "volume_up",
+          "label": "Volume Up"
+        },
+        "color": "#39ff14"
+      },
+      {
+        "id": 8,
+        "name": "Vol -",
+        "action": {
+          "type": "media",
+          "command": "volume_down",
+          "label": "Volume Down"
+        },
+        "color": "#39ff14"
+      },
+      {
+        "id": 9,
+        "name": "Play / Pause",
+        "action": {
+          "type": "media",
+          "command": "play_pause",
+          "label": "Play / Pause"
+        },
+        "color": "#39ff14"
+      },
+      {
+        "id": 10,
+        "name": "Calculator",
+        "action": {
+          "type": "app",
+          "path": "calc.exe",
+          "args": "",
+          "label": "Launch Calculator"
+        },
+        "color": "#39ff14"
+      },
+      {
+        "id": 11,
+        "name": "Notepad",
+        "action": {
+          "type": "app",
+          "path": "notepad.exe",
+          "args": "",
+          "label": "Launch Notepad"
+        },
+        "color": "#39ff14"
+      }
+    ],
+    "Media Deck": [
+      {
+        "id": 0,
+        "name": "Mute",
+        "action": {
+          "type": "media",
+          "command": "volume_mute",
+          "label": "Mute / Unmute"
+        }
+      },
+      {
+        "id": 1,
+        "name": "Vol -",
+        "action": {
+          "type": "media",
+          "command": "volume_down",
+          "label": "Volume Down"
+        }
+      },
+      {
+        "id": 2,
+        "name": "Vol +",
+        "action": {
+          "type": "media",
+          "command": "volume_up",
+          "label": "Volume Up"
+        }
+      },
+      {
+        "id": 3,
+        "name": "Prev",
+        "action": {
+          "type": "media",
+          "command": "prev_track",
+          "label": "Previous Track"
+        }
+      },
+      {
+        "id": 4,
+        "name": "Play/Pause",
+        "action": {
+          "type": "media",
+          "command": "play_pause",
+          "label": "Play / Pause"
+        }
+      },
+      {
+        "id": 5,
+        "name": "Next",
+        "action": {
+          "type": "media",
+          "command": "next_track",
+          "label": "Next Track"
+        }
+      },
+      {
+        "id": 6,
+        "name": "Browser",
+        "action": {
+          "type": "open_url",
+          "url": "https://youtube.com",
+          "label": "Open YouTube"
+        }
+      },
+      {
+        "id": 7,
+        "name": "Spotify",
+        "action": {
+          "type": "app",
+          "path": "spotify.exe",
+          "label": "Spotify"
+        }
+      },
+      {
+        "id": 8,
+        "name": "Lock PC",
+        "action": {
+          "type": "shortcut",
+          "combo": [
+            "win",
+            "l"
+          ],
+          "label": "Lock Workstation"
+        }
+      },
+      {
+        "id": 9,
+        "name": "Desktop",
+        "action": {
+          "type": "shortcut",
+          "combo": [
+            "win",
+            "d"
+          ],
+          "label": "Show Desktop"
+        }
+      },
+      {
+        "id": 10,
+        "name": "Terminal",
+        "action": {
+          "type": "app",
+          "path": "wt.exe",
+          "label": "Windows Terminal"
+        }
+      },
+      {
+        "id": 11,
+        "name": "Sleep Timer",
+        "action": {
+          "type": "script",
+          "command": "shutdown /s /t 3600",
+          "script_type": "cmd",
+          "label": "1hr Sleep Timer"
+        }
+      }
+    ],
+    "Developer": [
+      {
+        "id": 0,
+        "name": "Git Status",
+        "action": {
+          "type": "script",
+          "command": "powershell -Command \"git status; pause\"",
+          "script_type": "powershell",
+          "label": "Git Status"
+        }
+      },
+      {
+        "id": 1,
+        "name": "VS Code",
+        "action": {
+          "type": "app",
+          "path": "code",
+          "label": "Open VS Code"
+        }
+      },
+      {
+        "id": 2,
+        "name": "Terminal",
+        "action": {
+          "type": "app",
+          "path": "wt.exe",
+          "label": "Windows Terminal"
+        }
+      },
+      {
+        "id": 3,
+        "name": "Task Mgr",
+        "action": {
+          "type": "shortcut",
+          "combo": [
+            "ctrl",
+            "shift",
+            "esc"
+          ],
+          "label": "Task Manager"
+        }
+      },
+      {
+        "id": 4,
+        "name": "Copy",
+        "action": {
+          "type": "shortcut",
+          "combo": [
+            "ctrl",
+            "c"
+          ],
+          "label": "Copy"
+        }
+      },
+      {
+        "id": 5,
+        "name": "Paste",
+        "action": {
+          "type": "shortcut",
+          "combo": [
+            "ctrl",
+            "v"
+          ],
+          "label": "Paste"
+        }
+      },
+      {
+        "id": 6,
+        "name": "Select All",
+        "action": {
+          "type": "shortcut",
+          "combo": [
+            "ctrl",
+            "a"
+          ],
+          "label": "Select All"
+        }
+      },
+      {
+        "id": 7,
+        "name": "Undo",
+        "action": {
+          "type": "shortcut",
+          "combo": [
+            "ctrl",
+            "z"
+          ],
+          "label": "Undo"
+        }
+      },
+      {
+        "id": 8,
+        "name": "Redo",
+        "action": {
+          "type": "shortcut",
+          "combo": [
+            "ctrl",
+            "y"
+          ],
+          "label": "Redo"
+        }
+      },
+      {
+        "id": 9,
+        "name": "Localhost",
+        "action": {
+          "type": "open_url",
+          "url": "http://localhost:8000",
+          "label": "Nexus Dashboard"
+        }
+      },
+      {
+        "id": 10,
+        "name": "Webhook Ping",
+        "action": {
+          "type": "webhook",
+          "url": "http://localhost:8000/api/status",
+          "method": "GET",
+          "label": "Ping Server"
+        }
+      },
+      {
+        "id": 11,
+        "name": "Clean Cache",
+        "action": {
+          "type": "script",
+          "command": "powershell -Command \"Write-Host Cache Cleaned; Start-Sleep 1\"",
+          "script_type": "powershell",
+          "label": "Clean Cache"
+        }
+      }
+    ]
+  }
+}

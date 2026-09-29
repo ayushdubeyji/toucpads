@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MPR121 NEXUS :: Touch Control Suite</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="scanlines"></div>
+    <div class="hud-overlay">
+        <div class="crosshair tl"></div>
+        <div class="crosshair tr"></div>
+        <div class="crosshair bl"></div>
+        <div class="crosshair br"></div>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="header-left">
+                <div class="sys-badge">SYS.OP // NEXUS_V2.0</div>
+                <h1>[ MPR121 NEXUS ]</h1>
+                <div class="sys-sub">CAPACITIVE TOUCH MACRO SUITE & HARDWARE DISPATCHER</div>
+            </div>
+            
+            <div class="header-center">
+                <div class="status-badge" id="deviceStatusBadge">
+                    <span class="status-dot disconnected" id="statusDot"></span>
+                    <span id="deviceStatusText">INITIALIZING...</span>
+                </div>
+                <div class="port-group">
+                    <label for="portSelect">PORT:</label>
+                    <select id="portSelect" title="Select Serial Port">
+                        <option value="AUTO">AUTO (Scan USB)</option>
+                    </select>
+                </div>
+                <button class="btn-sm" id="reconnectBtn" title="Force serial reconnection">RECONNECT</button>
+            </div>
+
+            <div class="header-right">
+                <div class="profile-group">
+                    <label for="profileSelect">PROFILE:</label>
+                    <select id="profileSelect">
+                        <option value="Productivity">Productivity</option>
+                        <option value="Media Deck">Media Deck</option>
+                        <option value="Developer">Developer</option>
+                    </select>
+                    <button class="btn-sm" id="saveProfileBtn">SAVE PROFILE</button>
+                </div>
+                <div class="startup-group">
+                    <button class="btn-toggle" id="startupToggleBtn">
+                        AUTOSTART: <span id="startupState">OFF</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Area: Pad Visualizer Grid + Pad Configuration Studio -->
+        <div class="workspace-layout">
+            <!-- Left Side: 12-Pad Visualizer Array -->
+            <section class="pads-section">
+                <div class="section-header">
+                    <div class="section-title-wrap">
+                        <h2>ELECTRODE ARRAY [0 - 11]</h2>
+                        <span class="section-hint">Touch sensor or click pad to inspect & assign actions</span>
+                    </div>
+                    <div class="autoselect-toggle-wrap">
+                        <button class="btn-xs btn-toggle active" id="autoSelectToggleBtn" title="Automatically select pad in inspector when touched">
+                            AUTO-SELECT ON TOUCH: <span id="autoSelectState">ON</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="dashboard-grid" id="dashboard">
+                    <!-- 12 pad cards dynamically rendered by app.js -->
+                </div>
+            </section>
+
+            <!-- Right Side: Pad Configuration Studio / Inspector -->
+            <aside class="inspector-section" id="inspector">
+                <div class="inspector-header">
+                    <div class="inspector-title" id="inspectorTitle">SELECT A PAD TO CONFIGURE</div>
+                    <div class="inspector-pad-id" id="inspectorPadBadge">PAD --</div>
+                </div>
+
+                <div class="inspector-body" id="inspectorBody">
+                    <div class="placeholder-msg" id="placeholderMsg">
+                        <div class="placeholder-icon">⚡</div>
+                        <p>TOUCH ANY PHYSICAL PAD OR CLICK A PAD CARD TO ASSIGN MACROS, SHORTCUTS, APPS, SCRIPTS, OR WEBHOOKS.</p>
+                    </div>
+
+                    <div class="config-form" id="configForm" style="display: none;">
+                        <div class="form-group">
+                            <label for="padNameInput">PAD LABEL / NAME</label>
+                            <input type="text" id="padNameInput" placeholder="e.g. Copy, Calculator, Vol+" maxlength="24">
+                        </div>
+
+                        <!-- Sensitivity Control in Pad Inspector -->
+                        <div class="form-group sens-inspector-group">
+                            <div class="sens-inspector-header">
+                                <label for="inspectorSensSlider">TRIGGER SENSITIVITY</label>
+                                <span class="sens-inspector-badge" id="inspectorSensValue">55% (Thresh: 45)</span>
+                            </div>
+                            <div class="sens-inspector-ctrl">
+                                <button type="button" class="btn-xs sens-btn-step" id="inspectorSensMinus" title="Decrease sensitivity">-</button>
+                                <input type="range" class="sens-slider" id="inspectorSensSlider" min="5" max="95" value="55" step="1" title="Sensitivity Slider">
+                                <button type="button" class="btn-xs sens-btn-step" id="inspectorSensPlus" title="Increase sensitivity">+</button>
+                            </div>
+                            <div class="sens-hint-row">
+                                <span>LOW (Firm Contact)</span>
+                                <span>HIGH (Feather Touch)</span>
+                            </div>
+                        </div>
+
+                        <!-- Action Category Tabs -->
+                        <div class="action-tabs">
+                            <button class="tab-btn active" data-tab="tab-shortcut">KEYBOARD</button>
+                            <button class="tab-btn" data-tab="tab-media">MEDIA</button>
+                            <button class="tab-btn" data-tab="tab-app">APP</button>
+                            <button class="tab-btn" data-tab="tab-script">SCRIPT</button>
+                            <button class="tab-btn" data-tab="tab-webhook">WEBHOOK</button>
+                            <button class="tab-btn" data-tab="tab-type">TYPE TEXT</button>
+                        </div>
+
+                        <!-- Tab 1: Keyboard / Shortcut -->
+                        <div class="tab-content active" id="tab-shortcut">
+                            <label>QUICK PRESETS</label>
+                            <div class="preset-buttons">
+                                <button type="button" class="preset-btn" data-shortcut="ctrl+c" data-name="Copy">Copy (Ctrl+C)</button>
+                                <button type="button" class="preset-btn" data-shortcut="ctrl+v" data-name="Paste">Paste (Ctrl+V)</button>
+                                <button type="button" class="preset-btn" data-shortcut="ctrl+x" data-name="Cut">Cut (Ctrl+X)</button>
+                                <button type="button" class="preset-btn" data-shortcut="ctrl+z" data-name="Undo">Undo (Ctrl+Z)</button>
+                                <button type="button" class="preset-btn" data-shortcut="ctrl+y" data-name="Redo">Redo (Ctrl+Y)</button>
+                                <button type="button" class="preset-btn" data-shortcut="ctrl+s" data-name="Save">Save (Ctrl+S)</button>
+                                <button type="button" class="preset-btn" data-shortcut="ctrl+a" data-name="Select All">Select All (Ctrl+A)</button>
+                                <button type="button" class="preset-btn" data-shortcut="ctrl+f" data-name="Find">Find (Ctrl+F)</button>
+                                <button type="button" class="preset-btn" data-shortcut="ctrl+w" data-name="Close Tab">Close Tab (Ctrl+W)</button>
+                                <button type="button" class="preset-btn" data-shortcut="win+d" data-name="Desktop">Show Desktop (Win+D)</button>
+                                <button type="button" class="preset-btn" data-shortcut="win+tab" data-name="Task View">Task View (Win+Tab)</button>
+                                <button type="button" class="preset-btn" data-shortcut="win+shift+s" data-name="Snip">Screenshot (Win+Shift+S)</button>
+                                <button type="button" class="preset-btn" data-shortcut="ctrl+shift+esc" data-name="TaskMgr">Task Manager</button>
+                                <button type="button" class="preset-btn" data-shortcut="win+v" data-name="Clipboard">Clipboard Hist (Win+V)</button>
+                                <button type="button" class="preset-btn" data-shortcut="alt+f4" data-name="Close App">Close App (Alt+F4)</button>
+                            </div>
+
+                            <div class="divider">OR CUSTOM HOTKEY COMBO</div>
+                            <div class="form-group">
+                                <label for="customHotkeyInput">HOTKEY (e.g. ctrl+shift+p, alt+tab, win+r)</label>
+                                <input type="text" id="customHotkeyInput" placeholder="ctrl+alt+delete">
+                            </div>
+                        </div>
+
+                        <!-- Tab 2: Media & System -->
+                        <div class="tab-content" id="tab-media">
+                            <label>MEDIA CONTROL PRESETS</label>
+                            <input type="hidden" id="selectedMediaCommand" value="volume_up">
+                            <div class="active-selection-hint" id="mediaSelectionHint">ACTIVE COMMAND: VOLUME UP</div>
+                            <div class="preset-buttons">
+                                <button type="button" class="preset-btn" data-media="volume_up" data-name="Vol +">Volume Up</button>
+                                <button type="button" class="preset-btn" data-media="volume_down" data-name="Vol -">Volume Down</button>
+                                <button type="button" class="preset-btn" data-media="volume_mute" data-name="Mute">Mute / Unmute</button>
+                                <button type="button" class="preset-btn" data-media="play_pause" data-name="Play/Pause">Play / Pause</button>
+                                <button type="button" class="preset-btn" data-media="next_track" data-name="Next">Next Track</button>
+                                <button type="button" class="preset-btn" data-media="prev_track" data-name="Prev">Previous Track</button>
+                                <button type="button" class="preset-btn" data-media="media_stop" data-name="Stop">Stop</button>
+                                <button type="button" class="preset-btn" data-shortcut="win+l" data-name="Lock PC">Lock Workstation</button>
+                            </div>
+                        </div>
+
+                        <!-- Tab 3: Launch Application -->
+                        <div class="tab-content" id="tab-app">
+                            <label>QUICK APPLICATION LAUNCHERS</label>
+                            <div class="preset-buttons">
+                                <button type="button" class="preset-btn" data-app="calc.exe" data-name="Calculator">Calculator</button>
+                                <button type="button" class="preset-btn" data-app="notepad.exe" data-name="Notepad">Notepad</button>
+                                <button type="button" class="preset-btn" data-app="wt.exe" data-name="Terminal">Windows Terminal</button>
+                                <button type="button" class="preset-btn" data-app="code" data-name="VS Code">VS Code</button>
+                                <button type="button" class="preset-btn" data-app="explorer.exe" data-name="Explorer">File Explorer</button>
+                                <button type="button" class="preset-btn" data-app="taskmgr.exe" data-name="Task Manager">Task Manager</button>
+                            </div>
+
+                            <div class="divider">CUSTOM EXECUTABLE / COMMAND</div>
+                            <div class="form-group">
+                                <label for="appPathInput">APPLICATION PATH / EXECUTABLE</label>
+                                <input type="text" id="appPathInput" placeholder="C:\Windows\System32\notepad.exe or calc.exe">
+                            </div>
+                            <div class="form-group">
+                                <label for="appArgsInput">ARGUMENTS (OPTIONAL)</label>
+                                <input type="text" id="appArgsInput" placeholder="--new-window">
+                            </div>
+                        </div>
+
+                        <!-- Tab 4: Shell Script -->
+                        <div class="tab-content" id="tab-script">
+                            <div class="form-group">
+                                <label for="scriptTypeSelect">SCRIPT TYPE</label>
+                                <select id="scriptTypeSelect">
+                                    <option value="powershell">PowerShell</option>
+                                    <option value="cmd">Command Prompt (CMD / Batch)</option>
+                                    <option value="python">Python</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="scriptCommandInput">COMMAND OR SCRIPT PATH</label>
+                                <textarea id="scriptCommandInput" rows="4" placeholder="Write-Host 'MPR121 Touch Activated'; Stop-Process -Name 'notepad' -Force"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Tab 5: Webhook / HTTP Integration -->
+                        <div class="tab-content" id="tab-webhook">
+                            <div class="webhook-info">
+                                Connect to smart home (Home Assistant, Philips Hue), IFTTT, Discord bots, or IoT devices on your network.
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group col-sm">
+                                    <label for="webhookMethodSelect">METHOD</label>
+                                    <select id="webhookMethodSelect">
+                                        <option value="POST">POST</option>
+                                        <option value="GET">GET</option>
+                                        <option value="PUT">PUT</option>
+                                    </select>
+                                </div>
+                                <div class="form-group col-lg">
+                                    <label for="webhookUrlInput">WEBHOOK TARGET URL</label>
+                                    <input type="url" id="webhookUrlInput" placeholder="http://192.168.1.100:8123/api/webhook/nexus_touch">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="webhookBodyInput">JSON PAYLOAD (OPTIONAL)</label>
+                                <textarea id="webhookBodyInput" rows="3" placeholder='{"event": "touch", "pad": 0}'></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Tab 6: Type Text -->
+                        <div class="tab-content" id="tab-type">
+                            <div class="form-group">
+                                <label for="typeTextInput">TEXT TO TYPE ON TOUCH</label>
+                                <textarea id="typeTextInput" rows="4" placeholder="Enter snippet, prompt, email template, or frequently typed text..."></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Inspector Actions -->
+                        <div class="inspector-actions">
+                            <button class="btn-primary" id="savePadBtn">SAVE TO PAD</button>
+                            <button class="btn-secondary" id="testPadBtn">TEST ACTION NOW</button>
+                            <button class="btn-danger" id="clearPadBtn">CLEAR ACTION</button>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+        <!-- Live Telemetry & Event Console -->
+        <footer class="event-console-section">
+            <div class="console-header">
+                <span class="console-title">> REAL-TIME EVENT HUD & TELEMETRY STREAM</span>
+                <button class="btn-xs" id="clearLogsBtn">CLEAR LOG</button>
+            </div>
+            <div class="console-feed" id="consoleFeed">
+                <div class="log-entry system">[SYSTEM ONLINE] MPR121 Nexus listening for capacitive touch triggers.</div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
