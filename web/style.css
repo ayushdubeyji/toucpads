@@ -127,22 +127,45 @@ h1 {
 }
 
 .hero-animation-wrap {
-    width: 80px;
-    height: 52px;
-    border-radius: 8px;
+    width: 56px;
+    height: 56px;
+    aspect-ratio: 1 / 1;
+    border-radius: 12px;
     overflow: hidden;
     border: 1px solid var(--hud-dim);
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
-    background: #f1f5f9;
+    background: #ffffff;
     display: flex;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
 }
 
 .hero-video {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
+}
+
+.placeholder-animation-wrap {
+    width: 130px;
+    height: 130px;
+    aspect-ratio: 1 / 1;
+    margin: 0 auto 16px auto;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #f8fafc;
+    border: 1.5px solid var(--hud-dim);
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.placeholder-video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
 }
 
 .status-badge {
@@ -1070,8 +1093,16 @@ input:focus, textarea:focus {
     }
 
     .hero-animation-wrap {
-        width: 65px;
-        height: 42px;
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+    }
+
+    .placeholder-animation-wrap {
+        width: 96px;
+        height: 96px;
+        border-radius: 16px;
+        margin-bottom: 12px;
     }
 
     .status-badge {
