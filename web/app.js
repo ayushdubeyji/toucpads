@@ -933,3 +933,81 @@ fetch('/api/config')
     .then(r => r.json())
     .then(cfg => renderConfig(cfg))
     .catch(() => {});
+
+// ========================================================
+// THEME SWITCHER & DUAL ICONS8 ICON PACK MANAGER
+// ========================================================
+const themeToggleBtn = document.getElementById('themeToggleBtn');
+const themeToggleIcon = document.getElementById('themeToggleIcon');
+const themeToggleText = document.getElementById('themeToggleText');
+
+const THEME_ICON_PACKS = {
+    light: {
+        logo: "https://img.icons8.com/?id=12096&format=png&size=48", // Color Proximity Sensor
+        badge: "https://img.icons8.com/?id=20415&format=png&size=16", // 3D Touch
+        keyboard: "https://img.icons8.com/?id=Roqno4dyy1MO&format=png&size=20", // Fluent Keyboard
+        media: "https://img.icons8.com/?id=KuE98PwlmLf5&format=png&size=20", // Color Music
+        app: "https://img.icons8.com/?id=CNwCliesWEeX&format=png&size=20", // Color Rocket
+        script: "https://img.icons8.com/?id=19293&format=png&size=20", // Color Code
+        webhook: "https://img.icons8.com/?id=11871&format=png&size=20", // Color Cloud
+        type: "https://img.icons8.com/?id=62176&format=png&size=20" // Color Touch ID
+    },
+    dark: {
+        logo: "https://img.icons8.com/?id=44815&format=png&size=48", // Nolan Gradient Sensor/Hardware
+        badge: "https://img.icons8.com/?id=69499&format=png&size=16", // Nolan Gradient Touch ID
+        keyboard: "https://img.icons8.com/?id=44815&format=png&size=20", // Nolan Gradient Line Keyboard
+        media: "https://img.icons8.com/?id=44029&format=png&size=20", // Nolan Gradient Line Music
+        app: "https://img.icons8.com/?id=48342&format=png&size=20", // Nolan Gradient Line Rocket
+        script: "https://img.icons8.com/?id=43988&format=png&size=20", // Nolan Gradient Line Code
+        webhook: "https://img.icons8.com/?id=43612&format=png&size=20", // Nolan Gradient Line Cloud
+        type: "https://img.icons8.com/?id=69499&format=png&size=20" // Nolan Gradient Line Touch ID
+    }
+};
+
+function applyTheme(theme) {
+    const isDark = (theme === 'dark');
+    document.body.classList.toggle('dark-theme', isDark);
+    localStorage.setItem('nexus_theme', theme);
+
+    if (themeToggleIcon && themeToggleText) {
+        themeToggleIcon.innerText = isDark ? '☀️' : '🌙';
+        themeToggleText.innerText = isDark ? 'LIGHT HUD' : 'DARK HUD';
+    }
+
+    const pack = isDark ? THEME_ICON_PACKS.dark : THEME_ICON_PACKS.light;
+
+    const logo = document.querySelector('.header-logo-icon');
+    if (logo) logo.src = pack.logo;
+
+    const badge = document.querySelector('.sys-badge .inline-icon');
+    if (badge) badge.src = pack.badge;
+
+    const tabKb = document.querySelector('[data-tab="tab-shortcut"] img');
+    if (tabKb) tabKb.src = pack.keyboard;
+
+    const tabMed = document.querySelector('[data-tab="tab-media"] img');
+    if (tabMed) tabMed.src = pack.media;
+
+    const tabApp = document.querySelector('[data-tab="tab-app"] img');
+    if (tabApp) tabApp.src = pack.app;
+
+    const tabScr = document.querySelector('[data-tab="tab-script"] img');
+    if (tabScr) tabScr.src = pack.script;
+
+    const tabWeb = document.querySelector('[data-tab="tab-webhook"] img');
+    if (tabWeb) tabWeb.src = pack.webhook;
+
+    const tabTyp = document.querySelector('[data-tab="tab-type"] img');
+    if (tabTyp) tabTyp.src = pack.type;
+}
+
+if (themeToggleBtn) {
+    themeToggleBtn.addEventListener('click', () => {
+        const currentTheme = document.body.classList.contains('dark-theme') ? 'dark' : 'light';
+        applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
+    });
+}
+
+// Initialize theme from storage
+const currentSavedTheme = localStorage.getItem('nexus_theme') || 'light';
+applyTheme(currentSavedTheme);
