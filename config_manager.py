@@ -242,6 +242,9 @@ class ConfigManager:
                 pad_data["threshold"] = max(5, min(95, 100 - pad_data["sensitivity"]))
             pads.append(pad_data)
         self.config["pads"] = pads
+        active_prof = self.config.get("active_profile")
+        if "profiles" in self.config and active_prof in self.config["profiles"]:
+            self.config["profiles"][active_prof] = copy.deepcopy(self.config["pads"])
         return self.save()
 
     def update_pad_sensitivity(self, pad_id: int, sensitivity: int, threshold: int = None):
@@ -265,6 +268,9 @@ class ConfigManager:
                 "action": {"type": "none", "label": "None"}
             })
         self.config["pads"] = pads
+        active_prof = self.config.get("active_profile")
+        if "profiles" in self.config and active_prof in self.config["profiles"]:
+            self.config["profiles"][active_prof] = copy.deepcopy(self.config["pads"])
         return self.save()
 
     def set_active_profile(self, profile_name: str):

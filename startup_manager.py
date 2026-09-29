@@ -5,6 +5,7 @@ Enables running the Nexus backend service automatically on Windows boot.
 
 import os
 import sys
+import subprocess
 import logging
 
 logger = logging.getLogger("NexusStartup")
@@ -30,38 +31,72 @@ def get_pythonw_path():
     return sys.executable
 
 
+LNK_FILENAME = "MPR121_Nexus_Autostart.lnk"
+
+
 def is_startup_enabled():
     """Checks if autostart script exists in the Windows Startup folder."""
     if not os.path.exists(STARTUP_FOLDER):
         return False
     vbs_path = os.path.join(STARTUP_FOLDER, VBS_FILENAME)
     bat_path = os.path.join(STARTUP_FOLDER, BAT_FILENAME)
-    return os.path.exists(vbs_path) or os.path.exists(bat_path)
+    lnk_path = os.path.join(STARTUP_FOLDER, LNK_FILENAME)
+    return os.path.exists(vbs_path) or os.path.exists(bat_path) or os.path.exists(lnk_path)
 
 
-def enable_startup(silent=True):
+def enable_startup(silent=False):
     """
-    Installs an autostart launcher into the user's Windows Startup folder.
-    Uses VBScript by default so it runs silently in the background with zero popups.
+    Installs triple-redundant autostart launchers (VBS, BAT, and LNK) into Windows Startup.
+    Runs reliably upon reboot without compilation errors.
     """
     try:
         os.makedirs(STARTUP_FOLDER, exist_ok=True)
         server_py = get_server_path()
-        python_exe = get_pythonw_path() if silent else sys.executable
+        python_exe = get_pythonw_path()
         project_dir = os.path.dirname(server_py)
 
         vbs_path = os.path.join(STARTUP_FOLDER, VBS_FILENAME)
+        bat_path = os.path.join(STARTUP_FOLDER, BAT_FILENAME)
+        lnk_path = os.path.join(STARTUP_FOLDER, LNK_FILENAME)
         
-        # VBScript runner: WshShell.Run "<cmd>", 0 (hide window), False (don't wait)
-        extra_args = " --no-browser" if silent else ""
-        vbs_content = f'''Set WshShell = CreateObject("WScript.Shell")
-WshShell.CurrentDirectory = "{project_dir}"
-WshShell.Run """{python_exe}""" & " """{server_py}"""{extra_args}", 0, False
-'''
+        extra_arg = " --no-browser" if silent else ""
+
+        # 1. Bulletproof VBScript runner using Chr(34) to avoid quotation errors
+        vbs_content = (
+            'Set WshShell = CreateObject("WScript.Shell")\r\n'
+            f'WshShell.CurrentDirectory = "{project_dir}"\r\n'
+            f'cmd = Chr(34) & "{python_exe}" & Chr(34) & " " & Chr(34) & "{server_py}" & Chr(34)'
+            + (f' & " {extra_arg.strip()}"\r\n' if extra_arg else '\r\n')
+            + 'WshShell.Run cmd, 0, False\r\n'
+        )
         with open(vbs_path, "w", encoding="utf-8") as f:
             f.write(vbs_content)
-        
-        logger.info(f"Startup launcher installed: {vbs_path}")
+
+        # 2. Native Windows Batch launcher as secondary fallback
+        bat_content = (
+            "@echo off\r\n"
+            f'cd /d "{project_dir}"\r\n'
+            f'start "" "{python_exe}" "{server_py}"{extra_arg}\r\n'
+        )
+        with open(bat_path, "w", encoding="utf-8") as f:
+            f.write(bat_content)
+
+        # 3. Native Windows Shell Shortcut (.lnk)
+        try:
+            ps_cmd = (
+                f'$WshShell = New-Object -ComObject WScript.Shell; '
+                f'$Shortcut = $WshShell.CreateShortcut("{lnk_path}"); '
+                f'$Shortcut.TargetPath = "{python_exe}"; '
+                f'$Shortcut.Arguments = "{server_py}{extra_arg}"; '
+                f'$Shortcut.WorkingDirectory = "{project_dir}"; '
+                f'$Shortcut.WindowStyle = 7; '
+                f'$Shortcut.Save()'
+            )
+            subprocess.run(["powershell", "-NoProfile", "-Command", ps_cmd], check=False, capture_output=True)
+        except Exception as lnk_err:
+            logger.warning(f"Optional .lnk shortcut creation skipped: {lnk_err}")
+
+        logger.info(f"Startup launchers installed in: {STARTUP_FOLDER}")
         return True, "Autostart on reboot successfully enabled"
     except Exception as e:
         logger.error(f"Failed to enable startup: {e}")
@@ -69,17 +104,17 @@ WshShell.Run """{python_exe}""" & " """{server_py}"""{extra_args}", 0, False
 
 
 def disable_startup():
-    """Removes the autostart launcher from Windows Startup folder."""
+    """Removes the autostart launchers from Windows Startup folder."""
     try:
         vbs_path = os.path.join(STARTUP_FOLDER, VBS_FILENAME)
         bat_path = os.path.join(STARTUP_FOLDER, BAT_FILENAME)
-        removed = False
-        if os.path.exists(vbs_path):
-            os.remove(vbs_path)
-            removed = True
-        if os.path.exists(bat_path):
-            os.remove(bat_path)
-            removed = True
+        lnk_path = os.path.join(STARTUP_FOLDER, LNK_FILENAME)
+        for p in (vbs_path, bat_path, lnk_path):
+            if os.path.exists(p):
+                try:
+                    os.remove(p)
+                except Exception:
+                    pass
         return True, "Autostart on reboot disabled"
     except Exception as e:
         logger.error(f"Failed to disable startup: {e}")

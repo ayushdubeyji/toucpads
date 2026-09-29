@@ -64,12 +64,13 @@
     },
     {
       "id": 5,
-      "name": "Next",
+      "name": "API Test Pad",
       "action": {
         "type": "media",
-        "command": "next_track",
-        "label": "Next Track"
+        "command": "play_pause",
+        "label": "Play/Pause"
       },
+      "color": "#39ff14",
       "sensitivity": 55,
       "threshold": 45
     },
@@ -160,7 +161,9 @@
           ],
           "label": "Copy (Ctrl+C)"
         },
-        "color": "#39ff14"
+        "color": "#39ff14",
+        "sensitivity": 55,
+        "threshold": 45
       },
       {
         "id": 1,
@@ -173,20 +176,24 @@
           ],
           "label": "Paste (Ctrl+V)"
         },
-        "color": "#39ff14"
+        "color": "#39ff14",
+        "sensitivity": 55,
+        "threshold": 45
       },
       {
-        "id": 2,
-        "name": "Cut",
+        "name": "Customized Pad 2",
         "action": {
           "type": "shortcut",
           "combo": [
             "ctrl",
-            "x"
+            "t"
           ],
-          "label": "Cut (Ctrl+X)"
+          "label": "New Tab"
         },
-        "color": "#39ff14"
+        "color": "#39ff14",
+        "id": 2,
+        "sensitivity": 60,
+        "threshold": 35
       },
       {
         "id": 3,
@@ -199,7 +206,9 @@
           ],
           "label": "Undo (Ctrl+Z)"
         },
-        "color": "#39ff14"
+        "color": "#39ff14",
+        "sensitivity": 55,
+        "threshold": 45
       },
       {
         "id": 4,
@@ -212,7 +221,9 @@
           ],
           "label": "Show Desktop (Win+D)"
         },
-        "color": "#39ff14"
+        "color": "#39ff14",
+        "sensitivity": 55,
+        "threshold": 45
       },
       {
         "id": 5,
@@ -225,7 +236,9 @@
           ],
           "label": "Task View (Win+Tab)"
         },
-        "color": "#39ff14"
+        "color": "#39ff14",
+        "sensitivity": 55,
+        "threshold": 45
       },
       {
         "id": 6,
@@ -239,7 +252,9 @@
           ],
           "label": "Screenshot (Win+Shift+S)"
         },
-        "color": "#39ff14"
+        "color": "#39ff14",
+        "sensitivity": 55,
+        "threshold": 45
       },
       {
         "id": 7,
@@ -249,7 +264,9 @@
           "command": "volume_up",
           "label": "Volume Up"
         },
-        "color": "#39ff14"
+        "color": "#39ff14",
+        "sensitivity": 55,
+        "threshold": 45
       },
       {
         "id": 8,
@@ -259,7 +276,9 @@
           "command": "volume_down",
           "label": "Volume Down"
         },
-        "color": "#39ff14"
+        "color": "#39ff14",
+        "sensitivity": 55,
+        "threshold": 45
       },
       {
         "id": 9,
@@ -269,7 +288,9 @@
           "command": "play_pause",
           "label": "Play / Pause"
         },
-        "color": "#39ff14"
+        "color": "#39ff14",
+        "sensitivity": 55,
+        "threshold": 45
       },
       {
         "id": 10,
@@ -280,7 +301,9 @@
           "args": "",
           "label": "Launch Calculator"
         },
-        "color": "#39ff14"
+        "color": "#39ff14",
+        "sensitivity": 55,
+        "threshold": 45
       },
       {
         "id": 11,
@@ -291,7 +314,9 @@
           "args": "",
           "label": "Launch Notepad"
         },
-        "color": "#39ff14"
+        "color": "#39ff14",
+        "sensitivity": 55,
+        "threshold": 45
       }
     ],
     "Media Deck": [
@@ -302,7 +327,9 @@
           "type": "media",
           "command": "volume_mute",
           "label": "Mute / Unmute"
-        }
+        },
+        "sensitivity": 55,
+        "threshold": 45
       },
       {
         "id": 1,
@@ -311,7 +338,9 @@
           "type": "media",
           "command": "volume_down",
           "label": "Volume Down"
-        }
+        },
+        "sensitivity": 55,
+        "threshold": 45
       },
       {
         "id": 2,
@@ -320,7 +349,9 @@
           "type": "media",
           "command": "volume_up",
           "label": "Volume Up"
-        }
+        },
+        "sensitivity": 55,
+        "threshold": 45
       },
       {
         "id": 3,
@@ -329,7 +360,9 @@
           "type": "media",
           "command": "prev_track",
           "label": "Previous Track"
-        }
+        },
+        "sensitivity": 75,
+        "threshold": 25
       },
       {
         "id": 4,
@@ -338,16 +371,21 @@
           "type": "media",
           "command": "play_pause",
           "label": "Play / Pause"
-        }
+        },
+        "sensitivity": 55,
+        "threshold": 45
       },
       {
         "id": 5,
-        "name": "Next",
+        "name": "API Test Pad",
         "action": {
           "type": "media",
-          "command": "next_track",
-          "label": "Next Track"
-        }
+          "command": "play_pause",
+          "label": "Play/Pause"
+        },
+        "color": "#39ff14",
+        "sensitivity": 55,
+        "threshold": 45
       },
       {
         "id": 6,
@@ -356,7 +394,9 @@
           "type": "open_url",
           "url": "https://youtube.com",
           "label": "Open YouTube"
-        }
+        },
+        "sensitivity": 55,
+        "threshold": 45
       },
       {
         "id": 7,
@@ -365,7 +405,9 @@
           "type": "app",
           "path": "spotify.exe",
           "label": "Spotify"
-        }
+        },
+        "sensitivity": 55,
+        "threshold": 45
       },
       {
         "id": 8,
@@ -377,7 +419,9 @@
             "l"
           ],
           "label": "Lock Workstation"
-        }
+        },
+        "sensitivity": 55,
+        "threshold": 45
       },
       {
         "id": 9,
@@ -389,7 +433,9 @@
             "d"
           ],
           "label": "Show Desktop"
-        }
+        },
+        "sensitivity": 55,
+        "threshold": 45
       },
       {
         "id": 10,
@@ -398,7 +444,9 @@
           "type": "app",
           "path": "wt.exe",
           "label": "Windows Terminal"
-        }
+        },
+        "sensitivity": 55,
+        "threshold": 45
       },
       {
         "id": 11,
@@ -408,7 +456,9 @@
           "command": "shutdown /s /t 3600",
           "script_type": "cmd",
           "label": "1hr Sleep Timer"
-        }
+        },
+        "sensitivity": 55,
+        "threshold": 45
       }
     ],
     "Developer": [
@@ -541,6 +591,154 @@
           "script_type": "powershell",
           "label": "Clean Cache"
         }
+      }
+    ],
+    "Custom Deck": [
+      {
+        "id": 0,
+        "name": "Mute",
+        "action": {
+          "type": "media",
+          "command": "volume_mute",
+          "label": "Mute / Unmute"
+        },
+        "sensitivity": 55,
+        "threshold": 45
+      },
+      {
+        "id": 1,
+        "name": "Clipboard",
+        "action": {
+          "type": "shortcut",
+          "combo": [
+            "win",
+            "v"
+          ],
+          "label": "Clipboard (WIN+V)"
+        },
+        "color": "#39ff14",
+        "sensitivity": 55,
+        "threshold": 45
+      },
+      {
+        "id": 2,
+        "name": "Mute",
+        "action": {
+          "type": "media",
+          "command": "volume_mute",
+          "label": "Mute"
+        },
+        "color": "#39ff14",
+        "sensitivity": 55,
+        "threshold": 45
+      },
+      {
+        "id": 3,
+        "name": "Pad 3",
+        "action": {
+          "type": "none",
+          "label": "None"
+        },
+        "color": "#39ff14",
+        "sensitivity": 75,
+        "threshold": 25
+      },
+      {
+        "id": 4,
+        "name": "Pad 4",
+        "action": {
+          "type": "none",
+          "label": "None"
+        },
+        "color": "#39ff14",
+        "sensitivity": 18,
+        "threshold": 82
+      },
+      {
+        "id": 5,
+        "name": "API Test Pad",
+        "action": {
+          "type": "media",
+          "command": "play_pause",
+          "label": "Play/Pause"
+        },
+        "color": "#39ff14",
+        "sensitivity": 55,
+        "threshold": 45
+      },
+      {
+        "id": 6,
+        "name": "Pad 6",
+        "action": {
+          "type": "none",
+          "label": "None"
+        },
+        "color": "#39ff14",
+        "sensitivity": 55,
+        "threshold": 45
+      },
+      {
+        "id": 7,
+        "name": "Pad 7",
+        "action": {
+          "type": "none",
+          "label": "None"
+        },
+        "color": "#39ff14",
+        "sensitivity": 55,
+        "threshold": 45
+      },
+      {
+        "id": 8,
+        "name": "Copy",
+        "action": {
+          "type": "shortcut",
+          "combo": [
+            "ctrl",
+            "c"
+          ],
+          "label": "Copy (CTRL+C)"
+        },
+        "color": "#39ff14",
+        "sensitivity": 44,
+        "threshold": 56
+      },
+      {
+        "id": 9,
+        "name": "Pad 9",
+        "action": {
+          "type": "none",
+          "label": "None"
+        },
+        "color": "#39ff14",
+        "sensitivity": 55,
+        "threshold": 45
+      },
+      {
+        "id": 10,
+        "name": "Pad 10",
+        "action": {
+          "type": "none",
+          "label": "None"
+        },
+        "color": "#39ff14",
+        "sensitivity": 55,
+        "threshold": 45
+      },
+      {
+        "id": 11,
+        "name": "Paste",
+        "action": {
+          "type": "shortcut",
+          "combo": [
+            "ctrl",
+            "v"
+          ],
+          "label": "Paste (CTRL+V)"
+        },
+        "color": "#39ff14",
+        "sensitivity": 55,
+        "threshold": 45
       }
     ]
   }

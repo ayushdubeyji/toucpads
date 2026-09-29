@@ -514,6 +514,13 @@ async function savePadConfig(padId, name, action) {
 
         if (res.ok) {
             logMessage(`[CONFIG SAVED] Pad ${padId} updated -> ${action.label || action.type}`, 'exec');
+            if (!currentConfig.pads) currentConfig.pads = [];
+            const pIdx = currentConfig.pads.findIndex(p => p.id === padId);
+            if (pIdx >= 0) {
+                currentConfig.pads[pIdx] = padData;
+            } else {
+                currentConfig.pads.push(padData);
+            }
             updatePadUI(padData);
             // Flash button green
             savePadBtn.innerText = 'SAVED!';
@@ -654,6 +661,29 @@ function setAutostartUI(enabled) {
     }
 }
 
+async function loadProfilesList() {
+    if (!profileSelect) return;
+    try {
+        const res = await fetch('/api/profiles');
+        if (res.ok) {
+            const data = await res.json();
+            const active = data.active_profile || 'Productivity';
+            const profiles = data.profiles || [];
+            profileSelect.innerHTML = '';
+            profiles.forEach(pName => {
+                const opt = document.createElement('option');
+                opt.value = pName;
+                opt.innerText = pName;
+                if (pName === active) opt.selected = true;
+                profileSelect.appendChild(opt);
+            });
+            if (active) profileSelect.value = active;
+        }
+    } catch (e) {
+        console.error('Failed to load profiles list:', e);
+    }
+}
+
 // Profile Switcher
 profileSelect.addEventListener('change', async () => {
     const profileName = profileSelect.value;
@@ -676,29 +706,21 @@ profileSelect.addEventListener('change', async () => {
 });
 
 saveProfileBtn.addEventListener('click', async () => {
-    const name = prompt("Enter profile name to save current setup:", "Custom Deck");
-    if (!name) return;
+    const currentName = profileSelect.value || "Custom Deck";
+    const name = prompt(`Enter profile name to save current setup:`, currentName);
+    if (!name || !name.trim()) return;
+    const cleanName = name.trim();
     try {
         const res = await fetch('/api/profiles/save', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ name: name })
+            body: JSON.stringify({ name: cleanName })
         });
         const data = await res.json();
         if (data.success) {
-            logMessage(`[PROFILE] Profile "${name}" saved!`, 'exec');
-            // Add option to select if not present
-            let exists = false;
-            for (let opt of profileSelect.options) {
-                if (opt.value === name) exists = true;
-            }
-            if (!exists) {
-                const opt = document.createElement('option');
-                opt.value = name;
-                opt.innerText = name;
-                opt.selected = true;
-                profileSelect.appendChild(opt);
-            }
+            logMessage(`[PROFILE] Profile "${cleanName}" saved!`, 'exec');
+            await loadProfilesList();
+            profileSelect.value = cleanName;
         }
     } catch (e) {
         logMessage(`[ERROR] Save profile failed: ${e.message}`, 'err');
@@ -858,7 +880,22 @@ function handleServerMessage(msg) {
     } else if (msg.type === 'config_updated') {
         renderConfig(msg.config);
     } else if (msg.type === 'pad_updated') {
+        if (!currentConfig.pads) currentConfig.pads = [];
+        const pIdx = currentConfig.pads.findIndex(p => p.id === msg.pad.id);
+        if (pIdx >= 0) {
+            currentConfig.pads[pIdx] = msg.pad;
+        } else {
+            currentConfig.pads.push(msg.pad);
+        }
         updatePadUI(msg.pad);
+        if (selectedPadId === msg.pad.id) {
+            selectPad(selectedPadId);
+        }
+    } else if (msg.type === 'profile_loaded') {
+        currentConfig.pads = msg.pads;
+        msg.pads.forEach(p => updatePadUI(p));
+        if (profileSelect) profileSelect.value = msg.name;
+        if (selectedPadId !== null) selectPad(selectedPadId);
     } else if (msg.type === 'startup_status') {
         setAutostartUI(msg.enabled);
     } else if (msg.type === 'pad_sensitivity_updated') {
@@ -927,6 +964,7 @@ function updateTelemetry(proxArray, touchedArray) {
 // Initial bootstrap
 connectWebSocket();
 refreshPorts();
+loadProfilesList();
 
 // Also fetch config via REST as immediate fallback
 fetch('/api/config')
