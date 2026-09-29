@@ -237,6 +237,11 @@ class TestNexusSuite(unittest.TestCase):
         self.assertEqual(res.status_code, 200)
         self.assertFalse(res.json()["enabled"])
 
+        # Restore autostart persistence so Windows boots with Nexus active
+        res = self.client.post("/api/system/startup", json={"enable": True})
+        self.assertEqual(res.status_code, 200)
+        self.assertTrue(res.json()["enabled"])
+
     def test_05_static_files(self):
         """Test serving HTML dashboard and assets."""
         res = self.client.get("/")

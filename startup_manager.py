@@ -32,16 +32,25 @@ def get_pythonw_path():
 
 
 LNK_FILENAME = "MPR121_Nexus_Autostart.lnk"
+REG_SUBKEY = r"Software\Microsoft\Windows\CurrentVersion\Run"
+REG_VALUE_NAME = "MPR121_Nexus_Autostart"
 
 
 def is_startup_enabled():
-    """Checks if autostart script exists in the Windows Startup folder."""
-    if not os.path.exists(STARTUP_FOLDER):
-        return False
+    """Checks if autostart exists in Startup folder or Windows Registry."""
     vbs_path = os.path.join(STARTUP_FOLDER, VBS_FILENAME)
     bat_path = os.path.join(STARTUP_FOLDER, BAT_FILENAME)
     lnk_path = os.path.join(STARTUP_FOLDER, LNK_FILENAME)
-    return os.path.exists(vbs_path) or os.path.exists(bat_path) or os.path.exists(lnk_path)
+    if os.path.exists(vbs_path) or os.path.exists(bat_path) or os.path.exists(lnk_path):
+        return True
+    try:
+        import winreg
+        key = winreg.OpenKey(winreg.HKEY_CURRENT_USER, REG_SUBKEY, 0, winreg.KEY_READ)
+        val, _ = winreg.QueryValueEx(key, REG_VALUE_NAME)
+        winreg.CloseKey(key)
+        return bool(val)
+    except Exception:
+        return False
 
 
 def enable_startup(silent=False):
@@ -96,7 +105,17 @@ def enable_startup(silent=False):
         except Exception as lnk_err:
             logger.warning(f"Optional .lnk shortcut creation skipped: {lnk_err}")
 
-        logger.info(f"Startup launchers installed in: {STARTUP_FOLDER}")
+        # 4. Windows Registry Run Key for maximum boot persistence
+        try:
+            import winreg
+            key = winreg.OpenKey(winreg.HKEY_CURRENT_USER, REG_SUBKEY, 0, winreg.KEY_SET_VALUE)
+            reg_cmd = f'"{python_exe}" "{server_py}"{extra_arg}'
+            winreg.SetValueEx(key, REG_VALUE_NAME, 0, winreg.REG_SZ, reg_cmd)
+            winreg.CloseKey(key)
+        except Exception as reg_err:
+            logger.warning(f"Optional Registry Run key skipped: {reg_err}")
+
+        logger.info(f"Startup launchers installed in: {STARTUP_FOLDER} and Registry")
         return True, "Autostart on reboot successfully enabled"
     except Exception as e:
         logger.error(f"Failed to enable startup: {e}")
@@ -104,7 +123,7 @@ def enable_startup(silent=False):
 
 
 def disable_startup():
-    """Removes the autostart launchers from Windows Startup folder."""
+    """Removes the autostart launchers from Windows Startup folder and Registry."""
     try:
         vbs_path = os.path.join(STARTUP_FOLDER, VBS_FILENAME)
         bat_path = os.path.join(STARTUP_FOLDER, BAT_FILENAME)
@@ -115,6 +134,13 @@ def disable_startup():
                     os.remove(p)
                 except Exception:
                     pass
+        try:
+            import winreg
+            key = winreg.OpenKey(winreg.HKEY_CURRENT_USER, REG_SUBKEY, 0, winreg.KEY_SET_VALUE)
+            winreg.DeleteValue(key, REG_VALUE_NAME)
+            winreg.CloseKey(key)
+        except Exception:
+            pass
         return True, "Autostart on reboot disabled"
     except Exception as e:
         logger.error(f"Failed to disable startup: {e}")

@@ -4,7 +4,7 @@
   "baud_rate": 115200,
   "touch_threshold": 45,
   "debounce_ms": 250,
-  "run_on_startup": false,
+  "run_on_startup": true,
   "active_profile": "Media Deck",
   "pads": [
     {
