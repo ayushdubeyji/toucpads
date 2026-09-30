@@ -130,12 +130,24 @@ class SerialWorker:
                 self._read_loop()
 
             except serial.SerialException as e:
-                logger.warning(f"Serial error on {port_to_open}: {e}")
                 self._close_serial()
+                err_str = str(e)
                 if self.on_event:
                     self.on_event({"type": "device_status", "connected": False,
-                                   "port": None, "error": str(e)})
-                # USB physically pulled: settle, then retry quickly
+                                   "port": None, "error": err_str})
+                port_gone = (
+                    "FileNotFoundError" in err_str
+                    or "cannot find" in err_str.lower()
+                    or ", 2)" in err_str
+                )
+                if port_gone:
+                    logger.warning(
+                        f"Port {port_to_open} no longer exists - "
+                        "switching to AUTO scan until device reappears"
+                    )
+                    self.config_manager.config["com_port"] = "AUTO"
+                else:
+                    logger.warning(f"Serial error on {port_to_open}: {e}")
                 time.sleep(1.5)
                 backoff = 2.0
 
