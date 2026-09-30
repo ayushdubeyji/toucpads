@@ -81,19 +81,29 @@ class SerialWorker:
             self.serial_port = None
 
     def _run(self):
+        backoff = 2.0  # seconds; doubles on each failed attempt, capped at 30s
+        was_connected = False
+
         while self.running:
             port_to_open = self.config_manager.config.get("com_port", "AUTO")
             if port_to_open == "AUTO" or not port_to_open:
                 port_to_open = find_rp2040_port()
 
             if not port_to_open:
+                if was_connected:
+                    # Just lost connection — give Windows time to re-enumerate USB
+                    logger.info("Device disconnected, waiting for USB re-enumeration…")
+                    time.sleep(1.5)
+                    was_connected = False
+                else:
+                    time.sleep(min(backoff, 30.0))
+                    backoff = min(backoff * 2, 30.0)
                 self.connected = False
                 self.current_port = None
-                time.sleep(1.5)
                 continue
 
             try:
-                logger.info(f"Opening serial connection on {port_to_open}...")
+                logger.info(f"Opening serial connection on {port_to_open}…")
                 self.serial_port = serial.Serial(
                     port=port_to_open,
                     baudrate=self.config_manager.config.get("baud_rate", 115200),
@@ -101,8 +111,15 @@ class SerialWorker:
                 )
                 self.connected = True
                 self.current_port = port_to_open
-                logger.info(f"Connected to {port_to_open}")
+                was_connected = True
+                backoff = 2.0  # reset on successful connect
 
+                # Reset anti-ghost counters so stale state doesn't carry over
+                self.last_touched_state = [False] * 12
+                self.press_counter = [0] * 12
+                self.release_counter = [0] * 12
+
+                logger.info(f"Connected to {port_to_open}")
                 if self.on_event:
                     self.on_event({
                         "type": "device_status",
@@ -112,17 +129,24 @@ class SerialWorker:
 
                 self._read_loop()
 
-            except Exception as e:
-                logger.warning(f"Serial port {port_to_open} error: {e}")
+            except serial.SerialException as e:
+                logger.warning(f"Serial error on {port_to_open}: {e}")
                 self._close_serial()
                 if self.on_event:
-                    self.on_event({
-                        "type": "device_status",
-                        "connected": False,
-                        "port": None,
-                        "error": str(e)
-                    })
-                time.sleep(2.0)
+                    self.on_event({"type": "device_status", "connected": False,
+                                   "port": None, "error": str(e)})
+                # USB physically pulled: settle, then retry quickly
+                time.sleep(1.5)
+                backoff = 2.0
+
+            except Exception as e:
+                logger.warning(f"Unexpected error on {port_to_open}: {e}")
+                self._close_serial()
+                if self.on_event:
+                    self.on_event({"type": "device_status", "connected": False,
+                                   "port": None, "error": str(e)})
+                time.sleep(backoff)
+                backoff = min(backoff * 2, 30.0)
 
     def _read_loop(self):
         buffer = ""
