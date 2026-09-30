@@ -145,8 +145,14 @@
 
                         <!-- Tab 1: Keyboard / Shortcut -->
                         <div class="tab-content active" id="tab-shortcut">
-                            <label>QUICK PRESETS</label>
+                            <label>QUICK PRESETS & COMMON KEYS</label>
                             <div class="preset-buttons">
+                                <button type="button" class="preset-btn" data-shortcut="enter" data-name="Enter">↵ Enter</button>
+                                <button type="button" class="preset-btn" data-shortcut="backspace" data-name="Backspace">⌫ Backspace</button>
+                                <button type="button" class="preset-btn" data-shortcut="tab" data-name="Tab">⇥ Tab</button>
+                                <button type="button" class="preset-btn" data-shortcut="esc" data-name="Escape">Esc</button>
+                                <button type="button" class="preset-btn" data-shortcut="space" data-name="Space">Space</button>
+                                <button type="button" class="preset-btn" data-shortcut="delete" data-name="Delete">Delete</button>
                                 <button type="button" class="preset-btn" data-shortcut="ctrl+c" data-name="Copy">Copy (Ctrl+C)</button>
                                 <button type="button" class="preset-btn" data-shortcut="ctrl+v" data-name="Paste">Paste (Ctrl+V)</button>
                                 <button type="button" class="preset-btn" data-shortcut="ctrl+x" data-name="Cut">Cut (Ctrl+X)</button>
@@ -154,7 +160,7 @@
                                 <button type="button" class="preset-btn" data-shortcut="ctrl+y" data-name="Redo">Redo (Ctrl+Y)</button>
                                 <button type="button" class="preset-btn" data-shortcut="ctrl+s" data-name="Save">Save (Ctrl+S)</button>
                                 <button type="button" class="preset-btn" data-shortcut="ctrl+a" data-name="Select All">Select All (Ctrl+A)</button>
-                                <button type="button" class="preset-btn" data-shortcut="ctrl+f" data-name="Find">Find (Ctrl+F)</button>
+                                <button type="button" class="preset-btn" data-shortcut="f5" data-name="Refresh">Refresh (F5)</button>
                                 <button type="button" class="preset-btn" data-shortcut="ctrl+w" data-name="Close Tab">Close Tab (Ctrl+W)</button>
                                 <button type="button" class="preset-btn" data-shortcut="win+d" data-name="Desktop">Show Desktop (Win+D)</button>
                                 <button type="button" class="preset-btn" data-shortcut="win+tab" data-name="Task View">Task View (Win+Tab)</button>
@@ -164,10 +170,14 @@
                                 <button type="button" class="preset-btn" data-shortcut="alt+f4" data-name="Close App">Close App (Alt+F4)</button>
                             </div>
 
-                            <div class="divider">OR CUSTOM HOTKEY COMBO</div>
-                            <div class="form-group">
-                                <label for="customHotkeyInput">HOTKEY (e.g. ctrl+shift+p, alt+tab, win+r)</label>
-                                <input type="text" id="customHotkeyInput" placeholder="ctrl+alt+delete">
+                            <div class="divider">INTERACTIVE HOTKEY RECORDER</div>
+                            <div class="form-group hotkey-recorder-group">
+                                <label for="customHotkeyInput">CLICK BELOW & PRESS YOUR KEY COMBINATION</label>
+                                <div class="hotkey-input-wrapper">
+                                    <input type="text" id="customHotkeyInput" placeholder="Click here and press keys..." readonly class="hotkey-input-recording">
+                                    <button type="button" class="btn-xs" id="clearHotkeyBtn" title="Clear key combo">CLEAR</button>
+                                </div>
+                                <span class="hotkey-hint">Press any combo (e.g. Enter, Ctrl+Shift+Alt+T, Win+E, Esc). Automatically captured!</span>
                             </div>
                         </div>
 

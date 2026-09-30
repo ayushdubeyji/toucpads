@@ -89,6 +89,12 @@ class SerialWorker:
             if port_to_open == "AUTO" or not port_to_open:
                 port_to_open = find_rp2040_port()
 
+            if port_to_open != "AUTO":
+                # Verify configured COM actually exists; otherwise fallback to auto-scan
+                existing_ports = [p.device for p in serial.tools.list_ports.comports()]
+                if port_to_open not in existing_ports:
+                    logger.info(f"Configured port {port_to_open} not found – falling back to AUTO scan")
+                    port_to_open = find_rp2040_port()
             if not port_to_open:
                 if was_connected:
                     # Just lost connection — give Windows time to re-enumerate USB
@@ -259,7 +265,16 @@ class SerialWorker:
             except (json.JSONDecodeError, UnicodeDecodeError):
                 continue
             except Exception as e:
-                logger.error(f"Read error: {e}")
+                logger.warning(f"Serial read error on {self.current_port}: {e}")
+                if self.config_manager.config.get("com_port") != "AUTO":
+                    self.config_manager.config["com_port"] = "AUTO"
+                if self.on_event:
+                    self.on_event({
+                        "type": "device_status",
+                        "connected": False,
+                        "port": None,
+                        "error": str(e)
+                    })
                 break
 
         self._close_serial()

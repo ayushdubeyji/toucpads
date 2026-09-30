@@ -5,127 +5,33 @@
   "touch_threshold": 45,
   "debounce_ms": 250,
   "run_on_startup": true,
-  "active_profile": "Media Deck",
+  "active_profile": "Developer",
   "pads": [
     {
       "id": 0,
-      "name": "Mute",
+      "name": "Git Status",
       "action": {
-        "type": "media",
-        "command": "volume_mute",
-        "label": "Mute / Unmute"
+        "type": "script",
+        "command": "powershell -Command \"git status; pause\"",
+        "script_type": "powershell",
+        "label": "Git Status"
       },
       "sensitivity": 55,
       "threshold": 45
     },
     {
       "id": 1,
-      "name": "Vol -",
+      "name": "VS Code",
       "action": {
-        "type": "media",
-        "command": "volume_down",
-        "label": "Volume Down"
+        "type": "app",
+        "path": "code",
+        "label": "Open VS Code"
       },
       "sensitivity": 55,
       "threshold": 45
     },
     {
       "id": 2,
-      "name": "Vol +",
-      "action": {
-        "type": "media",
-        "command": "volume_up",
-        "label": "Volume Up"
-      },
-      "sensitivity": 55,
-      "threshold": 45
-    },
-    {
-      "id": 3,
-      "name": "Prev",
-      "action": {
-        "type": "media",
-        "command": "prev_track",
-        "label": "Previous Track"
-      },
-      "sensitivity": 75,
-      "threshold": 25
-    },
-    {
-      "id": 4,
-      "name": "Play/Pause",
-      "action": {
-        "type": "media",
-        "command": "play_pause",
-        "label": "Play / Pause"
-      },
-      "sensitivity": 55,
-      "threshold": 45
-    },
-    {
-      "id": 5,
-      "name": "API Test Pad",
-      "action": {
-        "type": "media",
-        "command": "play_pause",
-        "label": "Play/Pause"
-      },
-      "color": "#39ff14",
-      "sensitivity": 55,
-      "threshold": 45
-    },
-    {
-      "id": 6,
-      "name": "Browser",
-      "action": {
-        "type": "open_url",
-        "url": "https://youtube.com",
-        "label": "Open YouTube"
-      },
-      "sensitivity": 55,
-      "threshold": 45
-    },
-    {
-      "id": 7,
-      "name": "Spotify",
-      "action": {
-        "type": "app",
-        "path": "spotify.exe",
-        "label": "Spotify"
-      },
-      "sensitivity": 55,
-      "threshold": 45
-    },
-    {
-      "id": 8,
-      "name": "Lock PC",
-      "action": {
-        "type": "shortcut",
-        "combo": [
-          "win",
-          "l"
-        ],
-        "label": "Lock Workstation"
-      },
-      "sensitivity": 55,
-      "threshold": 45
-    },
-    {
-      "id": 9,
-      "name": "Desktop",
-      "action": {
-        "type": "shortcut",
-        "combo": [
-          "win",
-          "d"
-        ],
-        "label": "Show Desktop"
-      },
-      "sensitivity": 55,
-      "threshold": 45
-    },
-    {
-      "id": 10,
       "name": "Terminal",
       "action": {
         "type": "app",
@@ -136,16 +42,123 @@
       "threshold": 45
     },
     {
-      "id": 11,
-      "name": "Sleep Timer",
+      "id": 3,
+      "name": "Task Mgr",
       "action": {
-        "type": "script",
-        "command": "shutdown /s /t 3600",
-        "script_type": "cmd",
-        "label": "1hr Sleep Timer"
+        "type": "shortcut",
+        "combo": [
+          "ctrl",
+          "shift",
+          "esc"
+        ],
+        "label": "Task Manager"
       },
       "sensitivity": 55,
       "threshold": 45
+    },
+    {
+      "id": 4,
+      "name": "Copy",
+      "action": {
+        "type": "shortcut",
+        "combo": [
+          "ctrl",
+          "c"
+        ],
+        "label": "Copy"
+      },
+      "sensitivity": 55,
+      "threshold": 45
+    },
+    {
+      "id": 5,
+      "name": "Paste",
+      "action": {
+        "type": "shortcut",
+        "combo": [
+          "ctrl",
+          "v"
+        ],
+        "label": "Paste"
+      },
+      "sensitivity": 55,
+      "threshold": 45
+    },
+    {
+      "id": 6,
+      "name": "Select All",
+      "action": {
+        "type": "shortcut",
+        "combo": [
+          "ctrl",
+          "a"
+        ],
+        "label": "Select All"
+      },
+      "sensitivity": 55,
+      "threshold": 45
+    },
+    {
+      "id": 7,
+      "name": "Undo",
+      "action": {
+        "type": "shortcut",
+        "combo": [
+          "ctrl",
+          "z"
+        ],
+        "label": "Undo"
+      },
+      "sensitivity": 55,
+      "threshold": 45
+    },
+    {
+      "id": 8,
+      "name": "Enter",
+      "action": {
+        "type": "shortcut",
+        "combo": [
+          "enter"
+        ],
+        "label": "Enter (ENTER)"
+      },
+      "color": "#39ff14",
+      "sensitivity": 55,
+      "threshold": 45
+    },
+    {
+      "id": 9,
+      "name": "Localhost",
+      "action": {
+        "type": "open_url",
+        "url": "http://localhost:8000",
+        "label": "Nexus Dashboard"
+      },
+      "sensitivity": 55,
+      "threshold": 45
+    },
+    {
+      "id": 10,
+      "name": "Webhook Ping",
+      "action": {
+        "type": "webhook",
+        "url": "http://localhost:8000/api/status",
+        "method": "GET",
+        "label": "Ping Server"
+      },
+      "sensitivity": 55,
+      "threshold": 45
+    },
+    {
+      "id": 11,
+      "name": "Pad 11",
+      "action": {
+        "type": "none",
+        "label": "None"
+      },
+      "color": "#39ff14",
+      "sensitivity": 28,
+      "threshold": 72
     }
   ],
   "profiles": {
@@ -467,7 +480,9 @@
           "command": "powershell -Command \"git status; pause\"",
           "script_type": "powershell",
           "label": "Git Status"
-        }
+        },
+        "sensitivity": 55,
+        "threshold": 45
       },
       {
         "id": 1,
@@ -476,7 +491,9 @@
           "type": "app",
           "path": "code",
           "label": "Open VS Code"
-        }
+        },
+        "sensitivity": 55,
+        "threshold": 45
       },
       {
         "id": 2,
@@ -485,7 +502,9 @@
           "type": "app",
           "path": "wt.exe",
           "label": "Windows Terminal"
-        }
+        },
+        "sensitivity": 55,
+        "threshold": 45
       },
       {
         "id": 3,
@@ -498,7 +517,9 @@
             "esc"
           ],
           "label": "Task Manager"
-        }
+        },
+        "sensitivity": 55,
+        "threshold": 45
       },
       {
         "id": 4,
@@ -510,7 +531,9 @@
             "c"
           ],
           "label": "Copy"
-        }
+        },
+        "sensitivity": 55,
+        "threshold": 45
       },
       {
         "id": 5,
@@ -522,7 +545,9 @@
             "v"
           ],
           "label": "Paste"
-        }
+        },
+        "sensitivity": 55,
+        "threshold": 45
       },
       {
         "id": 6,
@@ -534,7 +559,9 @@
             "a"
           ],
           "label": "Select All"
-        }
+        },
+        "sensitivity": 55,
+        "threshold": 45
       },
       {
         "id": 7,
@@ -546,19 +573,23 @@
             "z"
           ],
           "label": "Undo"
-        }
+        },
+        "sensitivity": 55,
+        "threshold": 45
       },
       {
         "id": 8,
-        "name": "Redo",
+        "name": "Enter",
         "action": {
           "type": "shortcut",
           "combo": [
-            "ctrl",
-            "y"
+            "enter"
           ],
-          "label": "Redo"
-        }
+          "label": "Enter (ENTER)"
+        },
+        "color": "#39ff14",
+        "sensitivity": 55,
+        "threshold": 45
       },
       {
         "id": 9,
@@ -567,7 +598,9 @@
           "type": "open_url",
           "url": "http://localhost:8000",
           "label": "Nexus Dashboard"
-        }
+        },
+        "sensitivity": 55,
+        "threshold": 45
       },
       {
         "id": 10,
@@ -577,17 +610,20 @@
           "url": "http://localhost:8000/api/status",
           "method": "GET",
           "label": "Ping Server"
-        }
+        },
+        "sensitivity": 55,
+        "threshold": 45
       },
       {
         "id": 11,
-        "name": "Clean Cache",
+        "name": "Pad 11",
         "action": {
-          "type": "script",
-          "command": "powershell -Command \"Write-Host Cache Cleaned; Start-Sleep 1\"",
-          "script_type": "powershell",
-          "label": "Clean Cache"
-        }
+          "type": "none",
+          "label": "None"
+        },
+        "color": "#39ff14",
+        "sensitivity": 28,
+        "threshold": 72
       }
     ]
   }
