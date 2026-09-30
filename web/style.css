@@ -1443,3 +1443,27 @@ body.dark-theme .btn-secondary:hover {
     border-color: #00f0ff;
     color: #ffffff;
 }
+
+/* ── Hotkey Recorder ───────────────────────────────────────────────────── */
+.hotkey-input-wrapper {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+.hotkey-input-recording {
+    flex: 1;
+    cursor: pointer;
+    transition: box-shadow 0.2s, border-color 0.2s;
+}
+.hotkey-input-recording.recording-active {
+    border-color: #ff4444 !important;
+    box-shadow: 0 0 0 3px rgba(255, 68, 68, 0.35);
+    background: rgba(255, 68, 68, 0.06);
+    caret-color: transparent;
+}
+.hotkey-hint {
+    font-size: 0.7rem;
+    color: #888;
+    display: block;
+    margin-top: 4px;
+}

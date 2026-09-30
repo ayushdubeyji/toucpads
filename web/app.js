@@ -237,14 +237,18 @@ function stepPadSensitivity(padId, delta) {
 
 // Inspector Sensitivity Bindings
 if (inspectorSensSlider) {
+    // 'input' only updates the label — no API/WS calls to prevent violent jumps
     inspectorSensSlider.addEventListener('input', (e) => {
         if (selectedPadId === null) return;
-        const sens = parseInt(e.target.value, 10);
-        onPadSensitivityChanged(selectedPadId, sens);
+        const sens = Math.max(5, Math.min(95, parseInt(e.target.value, 10)));
+        const thresh = Math.max(5, Math.min(95, 100 - sens));
+        if (inspectorSensValue) inspectorSensValue.innerText = `${sens}% (Thresh: ${thresh})`;
     });
+    // 'change' fires once on mouse-up / keyboard release — do the real update
     inspectorSensSlider.addEventListener('change', (e) => {
         if (selectedPadId === null) return;
-        const sens = parseInt(e.target.value, 10);
+        const sens = Math.max(5, Math.min(95, parseInt(e.target.value, 10)));
+        onPadSensitivityChanged(selectedPadId, sens);
         persistPadSensitivity(selectedPadId, sens);
     });
 }
@@ -542,6 +546,69 @@ clearPadBtn.addEventListener('click', async () => {
     loadActionIntoForm(noneAction);
     await savePadConfig(selectedPadId, name, noneAction);
 });
+
+// ── Interactive Hotkey Recorder ──────────────────────────────────────────────
+(function setupHotkeyRecorder() {
+    const input = customHotkeyInput;
+    if (!input) return;
+
+    const KEY_LABELS = {
+        ' ': 'space', 'Enter': 'enter', 'Backspace': 'backspace',
+        'Tab': 'tab', 'Escape': 'escape', 'Delete': 'delete', 'Insert': 'insert',
+        'Home': 'home', 'End': 'end', 'PageUp': 'pageup', 'PageDown': 'pagedown',
+        'ArrowUp': 'up', 'ArrowDown': 'down', 'ArrowLeft': 'left', 'ArrowRight': 'right',
+        'PrintScreen': 'printscreen', 'ScrollLock': 'scrolllock', 'Pause': 'pause',
+        'CapsLock': 'capslock', 'NumLock': 'numlock',
+    };
+    const MODIFIER_KEYS = new Set(['Control', 'Alt', 'Shift', 'Meta', 'AltGraph']);
+
+    let recording = false;
+
+    function buildCombo(e) {
+        const parts = [];
+        if (e.ctrlKey)  parts.push('ctrl');
+        if (e.altKey)   parts.push('alt');
+        if (e.shiftKey) parts.push('shift');
+        if (e.metaKey)  parts.push('win');
+        if (!MODIFIER_KEYS.has(e.key)) {
+            const key = e.key;
+            let label = KEY_LABELS[key];
+            if (!label) {
+                if (/^F\d+$/.test(key)) label = key.toLowerCase();
+                else label = key.toLowerCase().replace(/^digit/, '').replace(/^key/, '');
+            }
+            parts.push(label);
+        }
+        return parts.join('+');
+    }
+
+    function activate() {
+        recording = true;
+        input.classList.add('recording-active');
+        input.placeholder = '\uD83D\uDD34 Recording\u2026 press your combo';
+    }
+    function deactivate() {
+        recording = false;
+        input.classList.remove('recording-active');
+        input.placeholder = 'Click here and press keys...';
+    }
+
+    input.addEventListener('focus', activate);
+    input.addEventListener('blur', deactivate);
+    input.addEventListener('keydown', (e) => {
+        if (!recording) return;
+        e.preventDefault();
+        e.stopPropagation();
+        if (e.key === 'Escape') { input.value = ''; deactivate(); input.blur(); return; }
+        const combo = buildCombo(e);
+        if (combo) input.value = combo;
+    });
+
+    const clearBtn = document.getElementById('clearHotkeyBtn');
+    if (clearBtn) {
+        clearBtn.addEventListener('click', () => { input.value = ''; input.focus(); });
+    }
+})();
 
 // Test Action Trigger
 testPadBtn.addEventListener('click', () => {
