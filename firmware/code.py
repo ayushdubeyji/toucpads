@@ -15,6 +15,33 @@ def setup_sensor():
         try:
             i2c_bus = busio.I2C(board.GP1, board.GP0)
             sensor = adafruit_mpr121.MPR121(i2c_bus)
+            
+            # Configure MPR121 built-in hardware debounce & filtering
+            # Standard Adafruit MPR121 allows setting per-channel touch/release thresholds
+            # Lower release threshold than touch threshold creates hardware Schmitt hysteresis
+            for ch in range(12):
+                try:
+                    sensor[ch].threshold = 12       # Hardware touch threshold (default is 12)
+                    sensor[ch].release_threshold = 6 # Hardware release threshold (hysteresis)
+                except Exception:
+                    pass
+            
+            # Write directly to MPR121 registers for maximum noise immunity if I2C available
+            # 0x5B (Debounce register): 3 samples for touch, 3 samples for release
+            try:
+                # ECR register must be 0x00 to edit filter configurations
+                sensor._write_register_byte(0x5E, 0x00) # Stop mode
+                # Debounce touch (bits 0-2) and release (bits 4-6): 3 consecutive samples = 0x33
+                sensor._write_register_byte(0x5B, 0x33)
+                # Filter Configuration 1 (0x5C): 16 samples baseline, 16uA charge current
+                sensor._write_register_byte(0x5C, 0x10)
+                # Filter Configuration 2 (0x5D): 0.5us charge time, 4 samples encoding, 16ms period
+                sensor._write_register_byte(0x5D, 0x24)
+                # Restart running mode with auto-configuration and all 12 electrodes enabled (0x8F)
+                sensor._write_register_byte(0x5E, 0x8F)
+            except Exception:
+                pass
+
             return i2c_bus, sensor
         except Exception as e:
             time.sleep(1.0)

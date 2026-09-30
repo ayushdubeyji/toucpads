@@ -64,12 +64,13 @@
     },
     {
       "id": 5,
-      "name": "Next",
+      "name": "API Test Pad",
       "action": {
         "type": "media",
-        "command": "next_track",
-        "label": "Next Track"
+        "command": "play_pause",
+        "label": "Play/Pause"
       },
+      "color": "#39ff14",
       "sensitivity": 55,
       "threshold": 45
     },
@@ -373,12 +374,13 @@
       },
       {
         "id": 5,
-        "name": "Next",
+        "name": "API Test Pad",
         "action": {
           "type": "media",
-          "command": "next_track",
-          "label": "Next Track"
+          "command": "play_pause",
+          "label": "Play/Pause"
         },
+        "color": "#39ff14",
         "sensitivity": 55,
         "threshold": 45
       },

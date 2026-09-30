@@ -47,9 +47,12 @@ class SerialWorker:
         self.connected = False
         self.current_port = None
         
-        # Debounce tracking
+        # Anti-ghosting & Debounce tracking
         self.last_touched_state = [False] * 12
         self.last_trigger_time = [0.0] * 12
+        # Require 2 consecutive frames above threshold to trigger (temporal filter)
+        self.press_counter = [0] * 12
+        self.release_counter = [0] * 12
 
     def start(self):
         """Starts the background serial worker thread."""
@@ -141,8 +144,11 @@ class SerialWorker:
                 if len(prox) != 12:
                     continue
 
-                # Evaluate touch per pad using configured sensitivity / threshold
+                # Evaluate touch per pad using Schmitt-trigger hysteresis & temporal confirmation
                 touched_flags = []
+                now = time.time()
+                active_events = []
+
                 for pid in range(12):
                     pad_cfg = self.config_manager.get_pad(pid)
                     thresh = pad_cfg.get("threshold")
@@ -150,52 +156,59 @@ class SerialWorker:
                         sens = pad_cfg.get("sensitivity", 55)
                         thresh = max(5, min(95, 100 - sens))
 
-                    if len(prox) == 12:
-                        is_down = prox[pid] >= thresh
-                    elif "touched" in data and len(data["touched"]) == 12:
-                        is_down = bool(data["touched"][pid])
+                    # Release threshold with hysteresis (20% lower than touch threshold)
+                    release_thresh = max(3, int(thresh * 0.8))
+
+                    val = prox[pid] if len(prox) == 12 else 0
+                    hardware_touched = bool(data.get("touched", [0]*12)[pid]) if "touched" in data else False
+
+                    was_down = self.last_touched_state[pid]
+
+                    if not was_down:
+                        # Looking for touch: signal must exceed touch threshold
+                        if val >= thresh or hardware_touched:
+                            self.press_counter[pid] += 1
+                            self.release_counter[pid] = 0
+                        else:
+                            self.press_counter[pid] = 0
+
+                        # Require 2 consecutive frames to reject transient ESD/noise glitches
+                        if self.press_counter[pid] >= 2:
+                            self.last_touched_state[pid] = True
+                            debounce_sec = max(0.25, self.config_manager.config.get("debounce_ms", 300) / 1000.0)
+                            if (now - self.last_trigger_time[pid]) >= debounce_sec:
+                                self.last_trigger_time[pid] = now
+                                action = pad_cfg.get("action", {})
+                                
+                                exec_ok, msg = False, "No dispatcher"
+                                if self.action_dispatcher:
+                                    exec_ok, msg = self.action_dispatcher(action)
+                                
+                                event_info = {
+                                    "type": "touch_event",
+                                    "pad_id": pid,
+                                    "name": pad_cfg.get("name", f"Pad {pid}"),
+                                    "action": action,
+                                    "success": exec_ok,
+                                    "message": msg,
+                                    "timestamp": time.strftime("%H:%M:%S")
+                                }
+                                active_events.append(event_info)
+                                if self.on_event:
+                                    self.on_event(event_info)
                     else:
-                        is_down = False
-                    touched_flags.append(is_down)
+                        # Currently touched: look for release using hysteresis (must fall below release_thresh)
+                        if val < release_thresh and not hardware_touched:
+                            self.release_counter[pid] += 1
+                            self.press_counter[pid] = 0
+                        else:
+                            self.release_counter[pid] = 0
 
-                now = time.time()
-                active_events = []
+                        # Confirm release after 2 consecutive low frames
+                        if self.release_counter[pid] >= 2:
+                            self.last_touched_state[pid] = False
 
-                # Edge trigger detection
-                for pad_id in range(12):
-                    is_down = touched_flags[pad_id]
-                    was_down = self.last_touched_state[pad_id]
-
-                    if is_down and not was_down:
-                        # Pressed edge
-                        self.last_touched_state[pad_id] = True
-                        debounce_sec = max(0.25, self.config_manager.config.get("debounce_ms", 300) / 1000.0)
-                        if (now - self.last_trigger_time[pad_id]) >= debounce_sec:
-                            self.last_trigger_time[pad_id] = now
-                            pad_cfg = self.config_manager.get_pad(pad_id)
-                            action = pad_cfg.get("action", {})
-                            
-                            # Execute action
-                            exec_ok, msg = False, "No dispatcher"
-                            if self.action_dispatcher:
-                                exec_ok, msg = self.action_dispatcher(action)
-                            
-                            event_info = {
-                                "type": "touch_event",
-                                "pad_id": pad_id,
-                                "name": pad_cfg.get("name", f"Pad {pad_id}"),
-                                "action": action,
-                                "success": exec_ok,
-                                "message": msg,
-                                "timestamp": time.strftime("%H:%M:%S")
-                            }
-                            active_events.append(event_info)
-                            if self.on_event:
-                                self.on_event(event_info)
-
-                    elif not is_down and was_down:
-                        # Released edge
-                        self.last_touched_state[pad_id] = False
+                    touched_flags.append(self.last_touched_state[pid])
 
                 # Stream telemetry to clients
                 if self.on_telemetry:
