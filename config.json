@@ -64,13 +64,12 @@
     },
     {
       "id": 5,
-      "name": "API Test Pad",
+      "name": "Next",
       "action": {
         "type": "media",
-        "command": "play_pause",
-        "label": "Play/Pause"
+        "command": "next_track",
+        "label": "Next Track"
       },
-      "color": "#39ff14",
       "sensitivity": 55,
       "threshold": 45
     },
@@ -227,14 +226,11 @@
       },
       {
         "id": 5,
-        "name": "Task View",
+        "name": "API Test Pad",
         "action": {
-          "type": "shortcut",
-          "combo": [
-            "win",
-            "tab"
-          ],
-          "label": "Task View (Win+Tab)"
+          "type": "media",
+          "command": "play_pause",
+          "label": "Play/Pause"
         },
         "color": "#39ff14",
         "sensitivity": 55,
@@ -377,13 +373,12 @@
       },
       {
         "id": 5,
-        "name": "API Test Pad",
+        "name": "Next",
         "action": {
           "type": "media",
-          "command": "play_pause",
-          "label": "Play/Pause"
+          "command": "next_track",
+          "label": "Next Track"
         },
-        "color": "#39ff14",
         "sensitivity": 55,
         "threshold": 45
       },
@@ -591,154 +586,6 @@
           "script_type": "powershell",
           "label": "Clean Cache"
         }
-      }
-    ],
-    "Custom Deck": [
-      {
-        "id": 0,
-        "name": "Mute",
-        "action": {
-          "type": "media",
-          "command": "volume_mute",
-          "label": "Mute / Unmute"
-        },
-        "sensitivity": 55,
-        "threshold": 45
-      },
-      {
-        "id": 1,
-        "name": "Clipboard",
-        "action": {
-          "type": "shortcut",
-          "combo": [
-            "win",
-            "v"
-          ],
-          "label": "Clipboard (WIN+V)"
-        },
-        "color": "#39ff14",
-        "sensitivity": 55,
-        "threshold": 45
-      },
-      {
-        "id": 2,
-        "name": "Mute",
-        "action": {
-          "type": "media",
-          "command": "volume_mute",
-          "label": "Mute"
-        },
-        "color": "#39ff14",
-        "sensitivity": 55,
-        "threshold": 45
-      },
-      {
-        "id": 3,
-        "name": "Pad 3",
-        "action": {
-          "type": "none",
-          "label": "None"
-        },
-        "color": "#39ff14",
-        "sensitivity": 75,
-        "threshold": 25
-      },
-      {
-        "id": 4,
-        "name": "Pad 4",
-        "action": {
-          "type": "none",
-          "label": "None"
-        },
-        "color": "#39ff14",
-        "sensitivity": 18,
-        "threshold": 82
-      },
-      {
-        "id": 5,
-        "name": "API Test Pad",
-        "action": {
-          "type": "media",
-          "command": "play_pause",
-          "label": "Play/Pause"
-        },
-        "color": "#39ff14",
-        "sensitivity": 55,
-        "threshold": 45
-      },
-      {
-        "id": 6,
-        "name": "Pad 6",
-        "action": {
-          "type": "none",
-          "label": "None"
-        },
-        "color": "#39ff14",
-        "sensitivity": 55,
-        "threshold": 45
-      },
-      {
-        "id": 7,
-        "name": "Pad 7",
-        "action": {
-          "type": "none",
-          "label": "None"
-        },
-        "color": "#39ff14",
-        "sensitivity": 55,
-        "threshold": 45
-      },
-      {
-        "id": 8,
-        "name": "Copy",
-        "action": {
-          "type": "shortcut",
-          "combo": [
-            "ctrl",
-            "c"
-          ],
-          "label": "Copy (CTRL+C)"
-        },
-        "color": "#39ff14",
-        "sensitivity": 44,
-        "threshold": 56
-      },
-      {
-        "id": 9,
-        "name": "Pad 9",
-        "action": {
-          "type": "none",
-          "label": "None"
-        },
-        "color": "#39ff14",
-        "sensitivity": 55,
-        "threshold": 45
-      },
-      {
-        "id": 10,
-        "name": "Pad 10",
-        "action": {
-          "type": "none",
-          "label": "None"
-        },
-        "color": "#39ff14",
-        "sensitivity": 55,
-        "threshold": 45
-      },
-      {
-        "id": 11,
-        "name": "Paste",
-        "action": {
-          "type": "shortcut",
-          "combo": [
-            "ctrl",
-            "v"
-          ],
-          "label": "Paste (CTRL+V)"
-        },
-        "color": "#39ff14",
-        "sensitivity": 55,
-        "threshold": 45
       }
     ]
   }

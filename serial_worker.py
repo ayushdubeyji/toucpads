@@ -169,6 +169,7 @@ class SerialWorker:
                     if is_down and not was_down:
                         # Pressed edge
                         self.last_touched_state[pad_id] = True
+                        debounce_sec = max(0.25, self.config_manager.config.get("debounce_ms", 300) / 1000.0)
                         if (now - self.last_trigger_time[pad_id]) >= debounce_sec:
                             self.last_trigger_time[pad_id] = now
                             pad_cfg = self.config_manager.get_pad(pad_id)

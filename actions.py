@@ -5,6 +5,7 @@ shell scripts, and HTTP webhooks.
 """
 
 import ctypes
+import ctypes.wintypes
 import json
 import logging
 import os
@@ -16,7 +17,39 @@ import urllib.parse
 import urllib.request
 
 logger = logging.getLogger("NexusActions")
-user32 = ctypes.windll.user32
+user32 = ctypes.WinDLL("user32", use_last_error=True)
+
+# SendInput structures — more reliable than keybd_event across processes
+class KEYBDINPUT(ctypes.Structure):
+    _fields_ = [
+        ("wVk",         ctypes.wintypes.WORD),
+        ("wScan",       ctypes.wintypes.WORD),
+        ("dwFlags",     ctypes.wintypes.DWORD),
+        ("time",        ctypes.wintypes.DWORD),
+        ("dwExtraInfo", ctypes.POINTER(ctypes.wintypes.ULONG)),
+    ]
+
+class _INPUT_UNION(ctypes.Union):
+    _fields_ = [("ki", KEYBDINPUT), ("_pad", ctypes.c_byte * 28)]
+
+class INPUT(ctypes.Structure):
+    _fields_ = [("type", ctypes.wintypes.DWORD), ("_u", _INPUT_UNION)]
+
+INPUT_KEYBOARD = 1
+# VKs that need KEYEVENTF_EXTENDEDKEY
+_EXTENDED_VKS = {
+    0x5B, 0x5C,  # LWIN, RWIN
+    0x21, 0x22, 0x23, 0x24,  # PGUP, PGDN, END, HOME
+    0x25, 0x26, 0x27, 0x28,  # arrow keys
+    0x2D, 0x2E,              # INSERT, DELETE
+    0xA3, 0xA5,              # RCTRL, RALT
+    0xAD, 0xAE, 0xAF,        # media mute/vol
+    0xB0, 0xB1, 0xB2, 0xB3, # media next/prev/stop/play
+}
+
+# Set SendInput signature for correct ctypes marshalling
+user32.SendInput.argtypes = [ctypes.wintypes.UINT, ctypes.POINTER(INPUT), ctypes.c_int]
+user32.SendInput.restype = ctypes.wintypes.UINT
 
 # Virtual-Key Codes
 VK_MAP = {
@@ -75,8 +108,32 @@ DETACHED_PROCESS = 0x00000008
 CREATE_NEW_PROCESS_GROUP = 0x00000200
 
 
+
+def _make_key_input(vk: int, key_up: bool) -> INPUT:
+    flags = KEYEVENTF_KEYUP if key_up else 0
+    if vk in _EXTENDED_VKS:
+        flags |= KEYEVENTF_EXTENDEDKEY
+    scan = user32.MapVirtualKeyW(vk, 0)
+    ki = KEYBDINPUT(wVk=vk, wScan=scan, dwFlags=flags, time=0, dwExtraInfo=None)
+    inp = INPUT(type=INPUT_KEYBOARD)
+    inp._u.ki = ki
+    return inp
+
+
+def _ensure_input_desktop():
+    """Attaches current thread to the interactive input desktop so keys reach foreground windows."""
+    try:
+        h_desk = user32.OpenInputDesktop(0, False, 0x01FF)
+        if h_desk:
+            user32.SetThreadDesktop(h_desk)
+            user32.CloseDesktop(h_desk)
+    except Exception as e:
+        logger.debug(f"OpenInputDesktop notice: {e}")
+
+
 def press_key_combination(keys: list):
     """Presses a sequence of keys simultaneously, then releases in reverse order."""
+    _ensure_input_desktop()
     vk_list = []
     for k in keys:
         k_norm = str(k).strip().lower()
@@ -92,27 +149,30 @@ def press_key_combination(keys: list):
     for vk in vk_list:
         scan = user32.MapVirtualKeyW(vk, 0)
         flags = 0
-        if vk in (VK_MAP["win"], VK_MAP.get("rwin", 0), 0xAD, 0xAE, 0xAF, 0xB0, 0xB1, 0xB2, 0xB3):
+        if vk in _EXTENDED_VKS:
             flags |= KEYEVENTF_EXTENDEDKEY
         user32.keybd_event(vk, scan, flags, 0)
-        time.sleep(0.01)
+        time.sleep(0.015)
 
-    time.sleep(0.03)
+    time.sleep(0.04)
 
     # Key up in reverse order
     for vk in reversed(vk_list):
         scan = user32.MapVirtualKeyW(vk, 0)
         flags = KEYEVENTF_KEYUP
-        if vk in (VK_MAP["win"], VK_MAP.get("rwin", 0), 0xAD, 0xAE, 0xAF, 0xB0, 0xB1, 0xB2, 0xB3):
+        if vk in _EXTENDED_VKS:
             flags |= KEYEVENTF_EXTENDEDKEY
         user32.keybd_event(vk, scan, flags, 0)
-        time.sleep(0.01)
+        time.sleep(0.015)
 
     return True
 
 
+
+
 def type_text(text: str):
     """Types unicode characters directly via SendInput/keybd_event without clobbering clipboard."""
+    _ensure_input_desktop()
     for char in text:
         if char == '\r':
             continue
