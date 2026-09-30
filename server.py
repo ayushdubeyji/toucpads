@@ -9,6 +9,25 @@ import json
 import logging
 import os
 import sys
+
+# Ensure Python standard DLL directories are always loaded for _ssl / cryptography
+py_dir = os.path.dirname(sys.executable)
+py_dlls = os.path.join(py_dir, "DLLs")
+for d in (py_dir, py_dlls):
+    if os.path.exists(d):
+        try:
+            os.add_dll_directory(d)
+        except (AttributeError, OSError):
+            pass
+        if d not in os.environ.get("PATH", ""):
+            os.environ["PATH"] = d + os.pathsep + os.environ.get("PATH", "")
+
+# Eagerly initialize SSL before third-party frameworks to avoid pythonw.exe initialization failure
+try:
+    import ssl
+except Exception:
+    pass
+
 import webbrowser
 from typing import List, Optional
 

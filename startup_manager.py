@@ -23,12 +23,10 @@ def get_server_path():
 
 
 def get_pythonw_path():
-    # Attempt to locate pythonw.exe in same directory as python.exe
-    py_dir = os.path.dirname(sys.executable)
-    pythonw = os.path.join(py_dir, "pythonw.exe")
-    if os.path.exists(pythonw):
-        return pythonw
+    # Use python.exe with hidden execution (VBScript / shortcut style 7)
+    # to avoid pythonw.exe SSL / C-runtime DLL initialization bugs under Windows
     return sys.executable
+
 
 
 LNK_FILENAME = "MPR121_Nexus_Autostart.lnk"
